@@ -8,7 +8,7 @@ see the map in [AGENTS.md](../AGENTS.md).
 - **Spec**: A description of a feature (problem, solution, user stories, decisions).
 - **Ticket**: One tracer-bullet slice of work, small enough for a single agent session.
 - **Plan**: How an agent will implement one ticket (files, steps, tests), written before coding.
-- **Ticket branch**: The git branch that holds one ticket's code and status changes until the merge.
+- **Ticket branch**: The topic branch of one ticket: holds its code and status changes until the merge.
 - **Review round**: One pass of review over a ticket's work, ending in a verdict.
 - **Finding**: One problem a review round names, with an ID such as `R2.1`.
 - **Human round**: A review round by a human, run through the human-review skill.
