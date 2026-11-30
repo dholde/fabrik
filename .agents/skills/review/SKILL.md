@@ -1,39 +1,42 @@
 ---
-name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+name: review
+description: "Review one ticket's work on its ticket branch along two axes: Standards (does the code follow this repo's documented standards?) and Spec (does it do what the ticket and spec asked?). Runs both reviews in parallel sub-agents and writes the result as a review round into the ticket's review file. Use when a ticket is at status/agent-review."
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Two-axis review of one ticket's work on its ticket branch:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
-- **Spec**: does the code faithfully implement the originating issue / spec?
+- **Spec**: does the code faithfully implement the ticket and its spec?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings into one review round. Start every sub-agent with a fresh context window. If you cannot start sub-agents, run the two axes one after the other and keep their notes apart.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+The specs and tickets conventions (named in the `AGENTS.md` map) define the review file, the round format, finding IDs, statuses and the handoff comment. Follow them exactly.
+
+Review is read-only on the code. You write only the review file and the ticket's frontmatter. Never merge.
 
 ## Process
 
-### 1. Pin the fixed point
+### 1. Load the ticket
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+The user passes a ticket path. If they didn't, ask for it.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+Read the ticket, the spec its `spec` field links to (none for a ticket without a spec), the plan its `plan` field links to, and the review file its `review` field links to, if any.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+### 2. Pin the fixed point
 
-### 2. Identify the spec source
+The fixed point is the last commit whose subject starts with `Review round`: `git log --grep='^Review round' -n 1 --format=%H`. If there is none, this is the first round, and the fixed point is `main`.
 
-Look for the originating spec, in this order:
+Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`. Reviewers also read the code that the diff touches, not only the changed lines.
 
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
-2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. If the diff is empty, stop and report it: there is nothing new to review.
 
-### 3. Identify the standards sources
+### 3. Check previous findings
 
-Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+From the review file, list every finding, agent or human, that was open after the last round. Check each against the current code: `fixed` or `open`, with a short reason when still open. Never re-raise a finding that is already resolved.
+
+### 4. Identify the standards sources
+
+The standards sources are `AGENTS.md` and every file its map names (conventions, ADRs, glossary). When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list too.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
@@ -55,29 +58,47 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Spawn both sub-agents in parallel
+### 5. Spawn both sub-agents in parallel
 
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
 
 **Standards sub-agent prompt** should include:
 
 - The full diff command and commit list.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The list of standards-source files you found in step 4, **plus the smell baseline from step 4** pasted in full (the sub-agent has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
-- The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- The paths of the ticket, the spec (if any) and the plan.
+- The brief: "Report: (a) acceptance criteria or spec requirements that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) edits the ticket doesn't need: reformatting, renames or refactors of code the ticket doesn't touch, removed code the change didn't make unused. Quote the ticket or spec line for each finding. Under 400 words."
 
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+### 6. Decide the verdict
 
-### 5. Aggregate
+Turn the sub-agent reports into findings. A finding goes into `must_fix` only when the work should not merge without the fix: every hard violation, every Spec finding, and the judgement calls you would block on. Drop the rest. Give each finding a file and line, and say when it is one of a pattern so every instance gets fixed.
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+The verdict is `rejected` if any new finding exists or any previous finding is still open. Otherwise it is `accepted`.
 
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+### 7. Write the round
+
+Append the round to the review file in the format the conventions define: the round number, `verdict`, `previous` (from step 3) and `must_fix`. On the first round, create the review file with its frontmatter and set the ticket's `review` field to it.
+
+Set the ticket's `status`:
+
+- `accepted` → `status/human-review-pr`.
+- `rejected`, and this is the second rejected agent round since the last human round → `status/human-answer`.
+- `rejected` otherwise → `status/agent-implement`.
+
+Commit the review file and the ticket together with the message `Review round <n>: <verdict>`, and push.
+
+### 8. Hand off
+
+- `accepted`: mark the draft PR ready (`gh pr ready`) and post the handoff comment the conventions define.
+- `rejected` into `status/human-answer`: post the handoff comment.
+- `rejected` into `status/agent-implement`: no PR comment. The implementing agent reads the review file.
+
+End with a one-line summary in chat: the verdict, the number of findings per axis, and the new status.
 
 ## Why two axes
 
