@@ -3,10 +3,9 @@
 Follow-ups that cannot be done yet. Every deferred item goes here, never only
 into a conversation. Remove an item in the change that resolves it.
 
-**Next:** Write the `implement`, `review` and human-review skills for the ticket
-flow in `docs/conventions/specs-and-tickets.md`. Check upstream repositories for
-skills to copy first (ADR 0001). The `review` skill holds the review agent's
-brief: what it checks.
+**Next:** Write the human-review skill for the ticket flow in
+`docs/conventions/specs-and-tickets.md`. No upstream skill fits, so it is a
+Fabrik original.
 
 Decide with the factory config:
 1. Running ticket creation automatically when a spec reaches `status/approved`,
@@ -19,7 +18,8 @@ Decide with the factory config:
    waiting tickets across branches gets in the way.
 4. Testing conventions (test levels, what each covers, rough proportions): for
    Fabrik itself, and how a target repo declares its own so the factory follows
-   them.
+   them. Until then, `implement` builds with the `tdd` skill at seams it picks
+   itself.
 5. Whether the review agent uses a different model than the implementing agent.
 6. Separate Fabrik's own development tooling from what the factory uses in
    target repos: which skills, docs and conventions belong to which.
