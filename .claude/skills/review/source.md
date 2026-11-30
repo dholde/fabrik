@@ -9,7 +9,7 @@
 - Review one ticket from its path instead of a user-given fixed point: the fixed point is the last `Review round` commit, or `main` for the first round.
 - Read the spec from the ticket's `spec` link and pass ticket, spec and plan to the Spec sub-agent, instead of finding the spec through an issue tracker or `/setup-matt-pocock-skills`.
 - Take the standards sources from `AGENTS.md` and its map.
-- Add a check of previous open findings before the sub-agents run, so resolved findings are never re-raised.
+- Add a check of previous open findings before the sub-agents run, so resolved findings are never re-raised; findings the implementing agent disputes in the plan can be withdrawn.
 - Spec sub-agent also reports edits the ticket doesn't need (reformatting, unrelated refactors), adapted from rule 3 "Surgical Changes" of https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md.
 - Replace the side-by-side chat report with a verdict and a review round in the review file, a status change, a `Review round <n>: <verdict>` commit and the handoff to the PR, as the specs and tickets conventions define.
 - Run the two axes one after the other when the tool cannot start sub-agents, so the skill works in every tool.

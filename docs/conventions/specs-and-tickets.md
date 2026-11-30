@@ -10,8 +10,9 @@ how their status moves between agents and humans. The terms are defined in the
 - **Tickets:** `docs/specs/<feature-slug>/tickets/<NN>-<ticket-slug>.md`, one
   file per ticket, numbered from `01` in dependency order (blockers first).
 - **Plans:** `docs/specs/<feature-slug>/plans/<NN>-<ticket-slug>.md`, same
-  number and slug as the ticket. The implementing agent writes the plan (files,
-  steps, tests) before writing code.
+  number and slug as the ticket. The implementing agent writes the plan
+  (assumptions, test seams, steps with the check for each) before writing code,
+  and answers findings it disputes under `## Review responses`.
 - **Review files:** `docs/specs/<feature-slug>/reviews/<NN>-<ticket-slug>.md`,
   same number and slug as the ticket. Every review round, agent or human, is
   written here.
@@ -106,7 +107,8 @@ must_fix:
 
 - `verdict` is `accepted` or `rejected`.
 - `previous` lists each finding, agent or human, that was open after the last
-  round, with its state now. Review checks these first.
+  round, with its state now: `fixed`, `open`, or `withdrawn` when review accepts
+  the reason the implementing agent gave in the plan. Review checks these first.
 - `must_fix` lists the new findings. A finding that is one of a pattern says so,
   so the implementing agent fixes every instance.
 
@@ -168,7 +170,8 @@ Agents adjust a ticket's plan only within its scope (same acceptance criteria,
 fits one session, no new dependency on an unbuilt ticket) and note the change in
 the plan. Beyond that scope, they write a question into the ticket and set
 `status/human-answer`; they never re-plan, split tickets or change the spec on
-their own. When review rejects the work in its second round since the last
+their own. An implementing agent whose checks still fail after 3 attempts at a
+fix also writes a question and sets `status/human-answer`. When review rejects the work in its second round since the last
 human round, it sets `status/human-answer`.
 
 ## Writing files

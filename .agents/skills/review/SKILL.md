@@ -32,7 +32,7 @@ Before going further, confirm the fixed point resolves (`git rev-parse <fixed-po
 
 ### 3. Check previous findings
 
-From the review file, list every finding, agent or human, that was open after the last round. Check each against the current code: `fixed` or `open`, with a short reason when still open. Never re-raise a finding that is already resolved.
+From the review file, list every finding, agent or human, that was open after the last round. Check each against the current code: `fixed` or `open`, with a short reason when still open. When the plan's `## Review responses` disputes a finding, judge the reason: `withdrawn` with your reason if it holds, `open` otherwise. Never re-raise a finding that is already resolved.
 
 ### 4. Identify the standards sources
 

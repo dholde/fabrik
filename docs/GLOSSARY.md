@@ -7,7 +7,7 @@ see the map in [AGENTS.md](../AGENTS.md).
 - **Human gate**: A step that waits for a human decision before work continues (e.g. spec review, PR review).
 - **Spec**: A description of a feature (problem, solution, user stories, decisions).
 - **Ticket**: One tracer-bullet slice of work, small enough for a single agent session.
-- **Plan**: How an agent will implement one ticket (files, steps, tests), written before coding.
+- **Plan**: How an agent will implement one ticket (assumptions, test seams, steps with checks), written before coding.
 - **Ticket branch**: The topic branch of one ticket: holds its code and status changes until the merge.
 - **Review round**: One pass of review over a ticket's work, ending in a verdict.
 - **Finding**: One problem a review round names, with an ID such as `R2.1`.
