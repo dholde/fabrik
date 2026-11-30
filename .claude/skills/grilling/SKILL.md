@@ -15,7 +15,7 @@ Then, in the same message, ask about the first open point only, give your recomm
 ➡️ <your recommended answer>
 ```
 
-Word each question so "yes" accepts your recommended answer.
+Word each question so "yes" accepts your recommended answer. When a simpler option than the user's would do, recommend it and say what it drops.
 
 After each answer, update the list: mark the point settled, add new points the answer opened, and drop points it made obsolete. Show the updated list briefly, then ask the next open point.
 
