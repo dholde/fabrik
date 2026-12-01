@@ -1,9 +1,9 @@
 ---
 name: review
-description: "Review one ticket's work on its ticket branch along two axes: Standards (does the code follow this repo's documented standards?) and Spec (does it do what the ticket and spec asked?). Runs both reviews in parallel sub-agents and writes the result as a review round into the ticket's review file. Use when a ticket is at status/agent-review."
+description: "Review one ticket's work on its ticket branch along two axes, Standards (does the code follow this repo's documented standards?) and Spec (does it do what the ticket and spec asked?), plus Security when the ticket has `security: true`. Runs the axes in parallel sub-agents and writes the result as a review round into the ticket's review file. Use when a ticket is at status/agent-review."
 ---
 
-Two-axis review of one ticket's work on its ticket branch:
+Review one ticket's work on its ticket branch along two axes:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the ticket and its spec?
@@ -28,11 +28,13 @@ Read the ticket, the spec its `spec` field links to (none for a ticket without a
 
 ### 2. Pin the fixed point
 
-The fixed point is the last commit whose subject starts with `Review round`: `git log --grep='^Review round' -n 1 --format=%H`. If there is none, this is the first round, and the fixed point is `main`.
+The fixed point is the last commit on the ticket branch whose subject starts with `Review round`: `git log main..HEAD --grep='^Review round' -n 1 --format=%H`. Search only `main..HEAD`, so a round commit from another ticket never counts. If there is none, this is the first round, and the fixed point is `main`.
 
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`. Reviewers also read the code that the diff touches, not only the changed lines.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. If the diff is empty, stop and report it: there is nothing new to review.
+
+Run the checks the repo's `AGENTS.md` names (build, tests, lint, other check scripts) and read the output. Each failing check is a must-fix finding.
 
 ### 3. Check previous findings
 
@@ -87,7 +89,7 @@ Issue all sub-agent calls together, in the foreground, and aggregate the reports
 
 ### 6. Decide the verdict
 
-Turn the sub-agent reports into findings. A finding goes into `must_fix` only when the work should not merge without the fix: every hard violation, every Spec and Security finding, and the judgement calls you would block on. Drop the rest. Give each finding a file and line, and say when it is one of a pattern so every instance gets fixed.
+Turn the sub-agent reports into findings. A finding goes into `must_fix` only when the work should not merge without the fix: every failing check, every hard violation, every Spec and Security finding, and the judgement calls you would block on. Drop the rest. Give each finding a file and line, and say when it is one of a pattern so every instance gets fixed.
 
 The verdict is `rejected` if any new finding exists or any previous finding is still open. Otherwise it is `accepted`.
 
@@ -111,11 +113,11 @@ Commit the review file and the ticket together with the message `Review round <n
 
 End with a one-line summary in chat: the verdict, the number of findings per axis, and the new status.
 
-## Why two axes
+## Why separate axes
 
-A change can pass one axis and fail the other:
+A change can pass one axis and fail another:
 
 - Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
 
-Reporting them separately stops one axis from masking the other.
+Reporting them separately stops one axis from masking another. Security gets its own axis for the same reason.
