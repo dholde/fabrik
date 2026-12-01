@@ -14,7 +14,7 @@ while keeping humans in control through **human gates**.
 
 ## Status
 
-Early stage. We are designing the factory's structure and definition format.
+Early stage. I am designing the factory's structure and definition format.
 
 ## Inspired by
 
