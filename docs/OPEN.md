@@ -22,7 +22,12 @@ Decide with the factory config:
    itself.
 5. Whether the review agent uses a different model than the implementing agent.
 6. Separate Fabrik's own development tooling from what the factory uses in
-   target repos: which skills, docs and conventions belong to which.
+   target repos. Decided: the shipped skills and conventions live in a
+   top-level `factory/` folder (`factory/skills/<name>/`,
+   `factory/conventions/`), the only place they are edited. Still open: how
+   they reach a target repo (install script, plugin, or injected at run time),
+   and whether Fabrik installs `factory/` into itself like any target repo.
+   Move the files once both are decided.
 7. Recording which model the factory ran for each ticket, from the run
    configuration, if model data is ever needed. Commits only name the tool:
    self-reported model names are not reliable.
