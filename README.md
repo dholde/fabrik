@@ -20,7 +20,7 @@ Early stage. We are designing the factory's structure and definition format.
 
 Fabrik builds on skills and ideas from mattpocock/skills, obra/superpowers,
 addyosmani's agent-skills and factory, Warp's oz-for-oss and others. The full
-list, with what we took from each: [docs/REFERENCES.md](docs/REFERENCES.md).
+list, with what I took from each: [docs/REFERENCES.md](docs/REFERENCES.md).
 
 ## License
 

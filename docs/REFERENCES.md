@@ -1,6 +1,6 @@
 # References
 
-The projects and articles that shaped Fabrik: what we took from each and where
+The projects and articles that shaped Fabrik: what I took from each and where
 it lives here. Check a source again when you update a skill copied from it or
 revisit a decision it informed, then update "Last checked".
 
@@ -9,7 +9,7 @@ file links to the skill instead of repeating the version.
 
 ## Factories and agent systems
 
-| Source | What we took | Where | Last checked |
+| Source | What I took | Where | Last checked |
 |---|---|---|---|
 | [addyosmani/factory](https://github.com/addyosmani/factory) | Review findings kept in files; claiming a ticket by pushing a branch with a fixed name; checking blockers before implementation starts | ADR 0005, 0007, 0010; `write-plan` | 2026-12-01 |
 | [warpdotdev/oz-for-oss](https://github.com/warpdotdev/oz-for-oss) | Review as a separate agent; agent PR comments are noise for the human reviewer; learning from review feedback (`update-pr-review`); branch named after the issue | ADR 0005, 0007, 0010; `docs/OPEN.md` | 2026-12-01 |
@@ -18,7 +18,7 @@ file links to the skill instead of repeating the version.
 
 ## Skill repositories
 
-| Source | What we took | Where | Last checked |
+| Source | What I took | Where | Last checked |
 |---|---|---|---|
 | [mattpocock/skills](https://github.com/mattpocock/skills) | The skills `grilling`, `to-spec`, `to-tickets`, `wait-what`, `wizard`, `implement`, `review` (from `code-review`) and `tdd`; test seams agreed before implementation; working the frontier of unblocked tickets (`implement-spec`) | Those skills' `source.md`; ADR 0010 | 2026-12-01 |
 | [obra/superpowers](https://github.com/obra/superpowers) | The skill `write-plan` (from `writing-plans`); rules from `verification-before-completion`, `receiving-code-review` and `executing-plans` | `write-plan` and `implement` `source.md` | 2026-12-01 |
@@ -29,7 +29,7 @@ file links to the skill instead of repeating the version.
 
 ## Articles
 
-| Source | What we took | Where | Last checked |
+| Source | What I took | Where | Last checked |
 |---|---|---|---|
 | [Anthropic, "Harness design for long-running application development"](https://www.anthropic.com/engineering/harness-design-long-running-apps) | Separate planning, implementation and evaluation agents with context resets | ADR 0008 | 2026-12-01 |
 | [Anthropic, "Effective context engineering for AI agents"](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Keeping exploration out of the implementing context | ADR 0008 | 2026-12-01 |
