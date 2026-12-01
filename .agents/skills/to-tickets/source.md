@@ -12,3 +12,4 @@
 - Forbid modifying the spec instead of a parent issue.
 - Refer to the specs and tickets conventions through the `AGENTS.md` map, after those conventions moved out of `AGENTS.md`.
 - Add the empty `review` link to the ticket frontmatter and allow an empty `spec` for tickets without a spec, after the conventions added review files.
+- Propose a `security` flag per ticket in the quiz and write it to the frontmatter, so the user decides which tickets get threat modelling and a security review.

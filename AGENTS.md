@@ -61,3 +61,4 @@ every pull request.
 | Specs, tickets, plans, reviews, statuses | `docs/conventions/specs-and-tickets.md` | creating or working on a spec, ticket, plan or review |
 | Decisions (ADRs) | `docs/adr/README.md` | writing an ADR or questioning a convention |
 | Open decisions and follow-ups | `docs/OPEN.md` | deferring something, or picking up open work |
+| Sources and inspirations | `docs/REFERENCES.md` | adding or updating a skill from a source, or researching how others solve something |

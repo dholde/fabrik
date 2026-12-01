@@ -29,8 +29,9 @@ Skills live in `.agents/skills/<name>/`. Codex and Cursor read that folder, and 
    - None. Unchanged from source.
    ```
 
-5. **Refresh the Claude copy** (see below) and commit only this skill, with the source repository and the pinned folder URL in the commit message. In the pull request, this separate commit lets reviewers see the adaptations on their own. After the squash merge, compare against the source version pinned in `source.md`.
-6. **Adapt it** to this repo if needed, in separate commits. For each change, add one line to the `source.md` changelog: what changed and why. Replace "None. Unchanged from source." with the first entry.
+5. **List the source** in the references file named in the `AGENTS.md` map: add a row, or update the existing row with what this skill takes and today's date.
+6. **Refresh the Claude copy** (see below) and commit only this skill, with the source repository and the pinned folder URL in the commit message. In the pull request, this separate commit lets reviewers see the adaptations on their own. After the squash merge, compare against the source version pinned in `source.md`.
+7. **Adapt it** to this repo if needed, in separate commits. For each change, add one line to the `source.md` changelog: what changed and why. Replace "None. Unchanged from source." with the first entry.
 
 ## Change an existing skill
 
@@ -40,7 +41,7 @@ Edit it in `.agents/skills/<name>/`. If the skill came from an external source, 
 
 1. Fetch the new version outside the repo and note the new commit SHA.
 2. Check the changes since the pinned SHA for vulnerabilities, as in step 2 above.
-3. Replace the skill folder with the new version, keeping `source.md`. Update the pinned folder URL in `source.md`, refresh the Claude copy and commit only this skill.
+3. Replace the skill folder with the new version, keeping `source.md`. Update the pinned folder URL in `source.md` and the source's "Last checked" date in the references file, refresh the Claude copy and commit only this skill.
 4. Re-apply each adaptation from the changelog that still applies, in separate commits. Remove changelog lines for adaptations that no longer apply.
 
 ## Create a new skill

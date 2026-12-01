@@ -14,7 +14,13 @@ while keeping humans in control through **human gates**.
 
 ## Status
 
-Early stage. We are designing the factory's structure and definition format.
+Early stage. I am designing the factory's structure and definition format.
+
+## Inspired by
+
+Fabrik builds on skills and ideas from mattpocock/skills, obra/superpowers,
+addyosmani's agent-skills and factory, Warp's oz-for-oss and others. The full
+list, with what I took from each: [docs/REFERENCES.md](docs/REFERENCES.md).
 
 ## License
 

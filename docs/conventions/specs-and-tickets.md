@@ -10,8 +10,12 @@ how their status moves between agents and humans. The terms are defined in the
 - **Tickets:** `docs/specs/<feature-slug>/tickets/<NN>-<ticket-slug>.md`, one
   file per ticket, numbered from `01` in dependency order (blockers first).
 - **Plans:** `docs/specs/<feature-slug>/plans/<NN>-<ticket-slug>.md`, same
-  number and slug as the ticket. The implementing agent writes the plan (files,
-  steps, tests) before writing code.
+  number and slug as the ticket. The planning agent writes the plan
+  (assumptions, files, test seams, threats for a security ticket, steps with the
+  check for each) before any code. The implementing agent follows it, records
+  rulings, changed existing tests and dead code it left under
+  `## Implementation notes`, and answers findings it disputes under
+  `## Review responses`.
 - **Review files:** `docs/specs/<feature-slug>/reviews/<NN>-<ticket-slug>.md`,
   same number and slug as the ticket. Every review round, agent or human, is
   written here.
@@ -23,7 +27,9 @@ relative paths.
 
 - **Spec:** `status`.
 - **Ticket:** `status`, `blocked_by` (ticket numbers that gate it, empty list if
-  none), `spec` (link to the spec, empty for a ticket without a spec), `plan`
+  none), `spec` (link to the spec, empty for a ticket without a spec),
+  `security` (`true` when the plan models threats and review checks security;
+  the human sets it when approving the breakdown), `plan`
   (link to the plan, empty until written), `review` (link to the review file,
   empty until the first round).
 - **Plan:** `ticket` (link back to the ticket).
@@ -36,7 +42,7 @@ A ticket is blocked while any ticket in `blocked_by` is not `status/done`.
 Every spec and ticket has exactly one `status`, set to one of the values below.
 
 New specs start at `status/human-review-spec`. New tickets start at
-`status/agent-implement`: ticket creation is manual, and the human approves the
+`status/agent-plan`: ticket creation is manual, and the human approves the
 breakdown inside `to-tickets` before any file is written.
 
 Spec:
@@ -44,7 +50,8 @@ Spec:
 - `status/approved`: Spec accepted; tickets may be cut from it.
 
 Ticket:
-- `status/agent-implement`: An agent writes the plan, the code and the tests.
+- `status/agent-plan`: An agent writes the plan.
+- `status/agent-implement`: An agent writes the code and the tests from the plan.
 - `status/agent-review`: A separate agent reviews the work and writes a round
   into the review file.
 - `status/human-review-pr`: Review passed; a human reviews the PR.
@@ -52,16 +59,18 @@ Ticket:
 
 Spec or ticket:
 - `status/human-answer`: The factory is stuck and waits for a human decision.
-  For a ticket, either the implementing agent has a question, or review
-  rejected the work in its second round.
+  For a ticket, either the planning or implementing agent has a question, or
+  review rejected the work in its second round.
 - `status/cancelled`: Dropped; no one works on it.
 
 ## Ticket flow
 
 ```mermaid
 flowchart TD
-    AI["agent-implement"] -->|"code done"| AR["agent-review"]
-    AI -->|"question"| HA["human-answer"]
+    AP["agent-plan"] -->|"plan done"| AI["agent-implement"]
+    AP -->|"question"| HA["human-answer"]
+    AI -->|"code done"| AR["agent-review"]
+    AI -->|"question"| HA
     AR -->|"rejected, first round"| AI
     AR -->|"rejected, second round"| HA
     AR -->|"passed"| HR["human-review-pr"]
@@ -80,8 +89,16 @@ The same flow applies to tickets without a spec.
 
 ## Branches and pull requests
 
-- Each ticket has its own branch. Every status change of the ticket is
-  committed on that branch; the squash merge brings the final status to `main`.
+- Each ticket has its own branch, named after the ticket file:
+  `ticket/<feature-slug>/<NN>-<ticket-slug>`. Every status change of the ticket
+  is committed on that branch; the squash merge brings the final status to
+  `main`. A ticket's current status is on its branch if the branch exists, and
+  on `main` otherwise.
+- The planning agent claims a ticket: on an up-to-date `main`, it checks that
+  every ticket in `blocked_by` is `status/done`, creates the branch, commits an
+  empty commit `Claim <NN>: <ticket title>` and pushes it without force. Git
+  accepts only the first push of a new branch, so a second run is rejected and
+  stops.
 - At the first handoff to review, the implementing agent pushes the branch and
   opens a draft PR. Review marks the PR ready when it passes.
 - Agents post findings only to the review file. PR comments only announce a
@@ -106,7 +123,8 @@ must_fix:
 
 - `verdict` is `accepted` or `rejected`.
 - `previous` lists each finding, agent or human, that was open after the last
-  round, with its state now. Review checks these first.
+  round, with its state now: `fixed`, `open`, or `withdrawn` when review accepts
+  the reason the implementing agent gave in the plan. Review checks these first.
 - `must_fix` lists the new findings. A finding that is one of a pattern says so,
   so the implementing agent fixes every instance.
 
@@ -166,13 +184,15 @@ writes the human's answer under the question.
 
 Agents adjust a ticket's plan only within its scope (same acceptance criteria,
 fits one session, no new dependency on an unbuilt ticket) and note the change in
-the plan. Beyond that scope, they write a question into the ticket and set
+the plan (the implementing agent as a ruling under `## Implementation notes`). Beyond that scope, they write a question into the ticket and set
 `status/human-answer`; they never re-plan, split tickets or change the spec on
-their own. When review rejects the work in its second round since the last
+their own. An implementing agent whose checks still fail after 3 attempts at a
+fix also writes a question and sets `status/human-answer`. When review rejects the work in its second round since the last
 human round, it sets `status/human-answer`.
 
 ## Writing files
 
-`to-spec` and `to-tickets` only write files. In the ticket flow, the
-implementing agent commits, pushes and opens the draft PR; review and the
-human-review skill commit to the ticket branch.
+`to-spec` and `to-tickets` only write files. In the ticket flow, the planning
+agent commits and pushes the plan; the implementing agent commits, pushes and
+opens the draft PR; review and the human-review skill commit to the ticket
+branch.

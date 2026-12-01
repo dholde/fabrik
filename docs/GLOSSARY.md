@@ -7,7 +7,7 @@ see the map in [AGENTS.md](../AGENTS.md).
 - **Human gate**: A step that waits for a human decision before work continues (e.g. spec review, PR review).
 - **Spec**: A description of a feature (problem, solution, user stories, decisions).
 - **Ticket**: One tracer-bullet slice of work, small enough for a single agent session.
-- **Plan**: How an agent will implement one ticket (files, steps, tests), written before coding.
+- **Plan**: How an agent will implement one ticket (assumptions, files, test seams, threats, steps with checks), written by the planning agent before any code.
 - **Ticket branch**: The topic branch of one ticket: holds its code and status changes until the merge.
 - **Review round**: One pass of review over a ticket's work, ending in a verdict.
 - **Finding**: One problem a review round names, with an ID such as `R2.1`.
@@ -16,5 +16,6 @@ see the map in [AGENTS.md](../AGENTS.md).
 - **Handoff comment**: The PR comment that announces a handoff from agent review to a human and links to the review file.
 - **Status**: The one `status/…` value on a spec or ticket that says who acts next and what they do.
 - **Blocked by** (`blocked_by`): The tickets that must be `status/done` before a ticket can start.
+- **Security flag** (`security`): Marks a ticket whose plan models threats and whose review checks security.
 - **Skill**: A reusable instruction set for agents.
 - **ADR**: An Architecture Decision Record, which captures one significant decision and its reasons.
