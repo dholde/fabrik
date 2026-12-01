@@ -16,6 +16,14 @@ while keeping humans in control through **human gates**.
 
 Early stage. I am designing the factory's structure and definition format.
 
+## Layout
+
+- `factory/`: what the factory uses in a target repo, its skills
+  (`factory/skills/`) and conventions (`factory/conventions/`).
+- `.agents/skills/`, `.claude/skills/`: the skills Fabrik's own agents read,
+  including copies of the factory skills.
+- `docs/`: Fabrik's glossary, decisions (ADRs), open items and references.
+
 ## Inspired by
 
 Fabrik builds on skills and ideas from mattpocock/skills, obra/superpowers,
