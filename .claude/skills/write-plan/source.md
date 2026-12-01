@@ -15,4 +15,5 @@
 - Replace the execution handoff (subagent-driven or inline) with setting `status/agent-implement`, commit and push.
 - Remove the announce line, the worktree note and the commit steps inside the plan: the implementing agent commits at handoff.
 - One step per behaviour instead of one step per TDD move (write test, run, implement, run, commit): `tdd` runs that loop, and without tasks the flat step list grew too long.
+- Plan behaviours, interfaces and checks, not test names, test code or signatures with bodies: the implementing agent writes the tests in the `tdd` loop, which warns against tests written before the implementation teaches anything. Follows mattpocock's split, where seams are agreed up front and tests come from `tdd` during implementation.
 - Add `agents/openai.yaml` with implicit invocation off, like the other ticket-flow skills.

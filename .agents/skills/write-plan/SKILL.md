@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Overview
 
-Write the implementation plan for one ticket, for an engineer who has not seen this codebase, this ticket or this session. The implementing agent starts with a fresh context: it has the repository and this plan, nothing else. Assume it writes idiomatic code in the project's language once it knows the exact interface and the exact test, and that it makes a reasonable choice wherever the plan leaves one open. What it cannot know is what you decided: which files, which names and signatures, which values from the ticket and spec, which tests prove each step. Document those. DRY. YAGNI. TDD.
+Write the implementation plan for one ticket, for an engineer who has not seen this codebase, this ticket or this session. The implementing agent starts with a fresh context: it has the repository and this plan, nothing else. Assume it writes idiomatic code and good tests in the project's language once it knows the behaviour and how to check it, and that it makes a reasonable choice wherever the plan leaves one open. What it cannot know is what you decided: which files, which public interfaces, which seams, which values from the ticket and spec, and which check proves each behaviour. Document those. Stay at the level of behaviour: test names, test code, mocks and private helpers are the implementing agent's choice, made in the `tdd` loop. DRY. YAGNI.
 
 The ticket path comes from the user. If they didn't pass one, ask. Work on the current branch; if it is `main`, stop and report it.
 
@@ -33,7 +33,7 @@ Before writing steps, map out which files will be created or modified and what e
 
 ## Security
 
-When the ticket's frontmatter has `security: true`, call the Skill tool with "security-and-hardening" and follow its Threat Model First process. Write the result into `## Threats`: the trust boundaries the ticket crosses, the assets at stake, and the abuse cases. Each mitigation becomes a step, and each abuse case becomes a test at a seam. When the ticket has `security: false`, leave the section out.
+When the ticket's frontmatter has `security: true`, call the Skill tool with "security-and-hardening" and follow its Threat Model First process. Write the result into `## Threats`: the trust boundaries the ticket crosses, the assets at stake, and the abuse cases. Each mitigation becomes a step, and each abuse case becomes a behaviour with a check at a seam. When the ticket has `security: false`, leave the section out.
 
 ## Plan Document
 
@@ -56,7 +56,6 @@ ticket: <relative link to the ticket>
 
 - Create: `exact/path/to/file.py`: <responsibility>
 - Modify: `exact/path/to/existing.py`: <what changes>
-- Test: `tests/exact/path/to/test.py`
 
 ## Seams
 
@@ -68,7 +67,7 @@ ticket: <relative link to the ticket>
 
 ## Steps
 
-1. <behaviour>: test `<test name>` → verify: <command, and the output that means it passed>
+1. <behaviour, with the spec's exact values> → verify: <command or observable result that proves it>
 2. ...
 ```
 
@@ -76,7 +75,7 @@ Write for a reader who never saw this session. Name files by repository-relative
 
 ## Step Granularity
 
-**Each step is one behaviour with a checkable result.** The implementing agent builds it with the `tdd` loop (failing test, minimal code, passing test), so the plan doesn't list those moves as separate steps. A step that needs no test (configuration, docs) names only its check.
+**Each step is one behaviour with a checkable result.** The implementing agent builds it with the `tdd` loop, writing as many tests as the behaviour needs, so the plan doesn't list the red-green moves or the tests. A step that needs no test (configuration, docs) names only its check.
 
 ## What a Step Contains
 
@@ -84,18 +83,19 @@ A step is done when the implementer can write exactly one reasonable thing
 from it. That is the whole requirement: unambiguous, not complete. A step
 carries what makes it unambiguous and nothing more:
 
-- **The test:** its name and its assertions, as code, with the spec's exact
-  values in them.
-- **The code:** the exact signature (name, parameters, return type), the
-  file it lives in, and the specific values the spec pins. The implementer
-  writes the body. A body appears only for an algorithm the signature and
-  tests do not determine, or for exact copy the spec fixes.
-- **The check:** the command to run and the output that means it passed.
+- **The behaviour:** what works after the step, at a seam from `## Seams`,
+  with the specific values the ticket and spec pin.
+- **The interface:** the file and the public name it goes through, named
+  exactly when other steps rely on it. No bodies, no private helpers. A body
+  appears only for an algorithm the behaviour does not determine, or for exact
+  copy the spec fixes.
+- **The check:** the command to run or the result to observe, and what means
+  it passed.
 
 A plan is the set of decisions the implementer cannot make alone. A plan
 longer than the code it describes has written the code instead. Lines that
 decide nothing ("TBD", "handle edge cases", "add appropriate validation",
-"write tests for the above", a type or function no step defines) are the
+"write tests for the above", an interface no step defines) are the
 opposite failure, and the self-review catches both.
 
 ## Self-Review
@@ -104,13 +104,13 @@ After writing the complete plan, look at the ticket and spec with fresh eyes and
 
 **1. Acceptance criteria coverage:** For each acceptance criterion in the ticket, can you point to a step that implements it and a step that verifies it? Add any missing step.
 
-**2. Step scan:** Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, a function body the signature and tests already determine is a transcript. Fix both.
+**2. Step scan:** Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, and test code or a function body is a transcript. Fix both.
 
-**3. Type consistency:** Do the types, method signatures, and property names you used in later steps match what you defined in earlier steps? A function called `clearLayers()` in step 3 but `clearFullLayers()` in step 7 is a bug.
+**3. Name consistency:** Do the interface and type names you used in later steps match what you defined in earlier steps? A function called `clearLayers()` in step 3 but `clearFullLayers()` in step 7 is a bug.
 
-**4. Threats:** When the ticket has `security: true`, does every threat have a mitigation step and every abuse case a test?
+**4. Threats:** When the ticket has `security: true`, does every threat have a mitigation step and every abuse case a behaviour with a check?
 
-**5. Proportion:** A plan several times longer than the ticket and the code it describes is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
+**5. Proportion:** A plan several times longer than the ticket and the code it describes is a transcript of the program, not a plan. If code blocks are most of the document, replace them with behaviours and checks, and check that each step is still unambiguous.
 
 If you find issues, fix them inline. No need to re-review — just fix and move on.
 

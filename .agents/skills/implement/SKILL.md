@@ -22,7 +22,7 @@ The plan holds the assumptions, files, seams and steps, each step with the check
 
 ### 3. Build
 
-Call the Skill tool with "tdd" and build the plan's steps at its seams.
+Call the Skill tool with "tdd" and build the plan's steps in order. For each step, write the tests that prove its behaviour first, as many as it needs, then the code. The plan names the behaviour, the seam and the check; you choose the test names and how to test, following `tdd`: through the public interface at the seam, no tests of private methods, mocks only at system boundaries.
 
 - **Simplicity first.** Write the minimum code the ticket needs. No features beyond the acceptance criteria, no abstractions for single-use code, no configurability nobody asked for, no error handling for impossible cases. If 200 lines could be 50, rewrite them.
 - **Surgical changes.** Touch only what the ticket needs. Don't reformat, rename or refactor adjacent code, and match the existing style. Remove imports, variables and functions that your change made unused; leave other dead code alone and mention it in the plan.
