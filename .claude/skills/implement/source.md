@@ -6,7 +6,7 @@
 ## Changelog
 
 - Implement one ticket from its path on the current branch instead of fetching a reference from an issue tracker; stop on `main`.
-- Write the plan file with assumptions, seams and steps with checks before building, as the specs and tickets conventions define. Assumptions and per-step checks are adapted from rules 1 "Think Before Coding" and 4 "Goal-Driven Execution" of https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md.
+- Build from the plan the planning agent wrote (`write-plan`), and stop if there is none. Adjust the plan only within the ticket's scope and note the change in it.
 - Add the rules "Simplicity first" and "Surgical changes", adapted from rules 2 and 3 of https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md.
 - Check each review finding against the code before fixing it, and record disputed findings with a reason under `## Review responses` in the plan, adapted from https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/receiving-code-review/SKILL.md.
 - Never claim a check passes without running it in this session and reading its output, adapted from https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md. Failing checks escalate after the attempts the conventions allow.

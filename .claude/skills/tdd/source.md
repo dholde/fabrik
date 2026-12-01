@@ -5,7 +5,7 @@
 
 ## Changelog
 
-- Write the seams into the ticket's plan file instead of confirming them with the user: the implementing agent runs without a human, who sees the seams in the PR.
+- Take the seams from the ticket's plan file instead of confirming them with the user: agents run without a human, who sees the seams in the PR. The planning agent writes them; the implementing agent adds a missing one to the plan with a reason.
 - Remove the reference to the `codebase-design` skill, which Fabrik doesn't have.
 - Find the glossary through the `AGENTS.md` map instead of `GLOSSARY.md` at the root.
 - Point refactoring to the `review` skill instead of `code-review`, after `code-review` was renamed.

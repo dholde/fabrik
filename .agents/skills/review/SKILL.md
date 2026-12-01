@@ -8,7 +8,11 @@ Two-axis review of one ticket's work on its ticket branch:
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the ticket and its spec?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings into one review round. Start every sub-agent with a fresh context window. If you cannot start sub-agents, run the two axes one after the other and keep their notes apart.
+When the ticket's frontmatter has `security: true`, a third axis runs too:
+
+- **Security**: does the code carry out the plan's threat mitigations, and does it pass the security checklist?
+
+The axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings into one review round. Start every sub-agent with a fresh context window. If you cannot start sub-agents, run the axes one after the other and keep their notes apart.
 
 The specs and tickets conventions (named in the `AGENTS.md` map) define the review file, the round format, finding IDs, statuses and the handoff comment. Follow them exactly.
 
@@ -58,9 +62,9 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 5. Spawn both sub-agents in parallel
+### 5. Spawn the sub-agents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+Issue all sub-agent calls together, in the foreground, and aggregate the reports they return.
 
 **Standards sub-agent prompt** should include:
 
@@ -71,12 +75,19 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
-- The paths of the ticket, the spec (if any) and the plan.
+- The paths of the ticket, the spec (if any) and the plan (including its `## Threats`, if any).
 - The brief: "Report: (a) acceptance criteria or spec requirements that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) edits the ticket doesn't need: reformatting, renames or refactors of code the ticket doesn't touch, removed code the change didn't make unused. Quote the ticket or spec line for each finding. Under 400 words."
+
+**Security sub-agent prompt**, only when the ticket has `security: true`:
+
+- The diff command and commit list.
+- The path of the plan, for its `## Threats`.
+- The paths of the `security-and-hardening` skill's Review Checklist (`references/shared/security-checklist.md`) and its Red Flags section.
+- The brief: "Report: (a) threats in the plan whose mitigation is missing or wrong in the diff; (b) abuse cases in the plan without a test; (c) red flags and checklist items the diff fails that the plan missed. Cite the threat, checklist item or red flag for each finding, and quote the hunk. Under 400 words."
 
 ### 6. Decide the verdict
 
-Turn the sub-agent reports into findings. A finding goes into `must_fix` only when the work should not merge without the fix: every hard violation, every Spec finding, and the judgement calls you would block on. Drop the rest. Give each finding a file and line, and say when it is one of a pattern so every instance gets fixed.
+Turn the sub-agent reports into findings. A finding goes into `must_fix` only when the work should not merge without the fix: every hard violation, every Spec and Security finding, and the judgement calls you would block on. Drop the rest. Give each finding a file and line, and say when it is one of a pattern so every instance gets fixed.
 
 The verdict is `rejected` if any new finding exists or any previous finding is still open. Otherwise it is `accepted`.
 

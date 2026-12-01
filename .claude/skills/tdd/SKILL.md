@@ -19,7 +19,7 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at seams written down in the plan.** Before writing any test, write the seams under test into the ticket's plan file. No test is written at a seam that isn't in the plan. You can't test everything, so choosing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case. The human sees the seams when reviewing the PR.
+**Test only at seams written down in the plan.** The planning agent writes the seams under test into the ticket's plan file. No test is written at a seam that isn't in the plan: if a test needs one that is missing, add it to the plan first and note why. You can't test everything, so choosing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case. The human sees the seams when reviewing the PR.
 
 Ask yourself: "What's the public interface, and which seams should we test?" Give each seam a one-line note on what it catches and what it misses.
 

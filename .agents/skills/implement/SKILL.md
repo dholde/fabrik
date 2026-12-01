@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Implement one ticket on its ticket branch: write the plan, build it test-first, verify, and hand off to review. Use when a ticket is at status/agent-implement."
+description: "Implement one ticket on its ticket branch: follow its plan, build it test-first, verify, and hand off to review. Use when a ticket is at status/agent-implement."
 disable-model-invocation: true
 ---
 
@@ -14,21 +14,15 @@ The specs and tickets conventions (named in the `AGENTS.md` map) define the plan
 
 Work on the current branch. If it is `main`, stop and report it.
 
-Read the ticket (including answered questions under `## Questions`), the spec its `spec` field links to, the plan and the review file, if they exist. On a later cycle, the open findings in the review file are your work list.
+Read the ticket (including answered questions under `## Questions`), the spec its `spec` field links to, the plan its `plan` field links to, and the review file, if any. If the ticket has no plan, stop and report it: the planning agent writes the plan first. On a later cycle, the open findings in the review file are your work list.
 
-### 2. Write the plan
+### 2. Follow the plan
 
-On the first cycle, write the plan file at the location the conventions define, and set the ticket's `plan` field to it. It has these sections:
-
-- `## Assumptions`: every assumption you make where the ticket or spec is silent, one line each. If an assumption changes what gets built, don't assume: write a question instead (step 7).
-- `## Seams`: the seams under test and what each catches, as the `tdd` skill asks.
-- `## Steps`: numbered, each with the check that proves it: `1. <step> → verify: <check>`.
-
-On a later cycle, add steps for the open findings.
+The plan holds the assumptions, files, seams and steps, each step with the check that proves it. Build those steps in order. If a step doesn't work as written, adjust it within the ticket's scope and note the change in the plan, as the escalation rules in the conventions allow. On a later cycle, add steps for the open findings to the plan.
 
 ### 3. Build
 
-Call the Skill tool with "tdd" and build the steps at the seams in the plan.
+Call the Skill tool with "tdd" and build the plan's steps at its seams.
 
 - **Simplicity first.** Write the minimum code the ticket needs. No features beyond the acceptance criteria, no abstractions for single-use code, no configurability nobody asked for, no error handling for impossible cases. If 200 lines could be 50, rewrite them.
 - **Surgical changes.** Touch only what the ticket needs. Don't reformat, rename or refactor adjacent code, and match the existing style. Remove imports, variables and functions that your change made unused; leave other dead code alone and mention it in the plan.

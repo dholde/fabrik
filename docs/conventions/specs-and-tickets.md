@@ -10,9 +10,10 @@ how their status moves between agents and humans. The terms are defined in the
 - **Tickets:** `docs/specs/<feature-slug>/tickets/<NN>-<ticket-slug>.md`, one
   file per ticket, numbered from `01` in dependency order (blockers first).
 - **Plans:** `docs/specs/<feature-slug>/plans/<NN>-<ticket-slug>.md`, same
-  number and slug as the ticket. The implementing agent writes the plan
-  (assumptions, test seams, steps with the check for each) before writing code,
-  and answers findings it disputes under `## Review responses`.
+  number and slug as the ticket. The planning agent writes the plan
+  (assumptions, files, test seams, threats for a security ticket, steps with the
+  check for each) before any code. The implementing agent follows it and
+  answers findings it disputes under `## Review responses`.
 - **Review files:** `docs/specs/<feature-slug>/reviews/<NN>-<ticket-slug>.md`,
   same number and slug as the ticket. Every review round, agent or human, is
   written here.
@@ -24,7 +25,9 @@ relative paths.
 
 - **Spec:** `status`.
 - **Ticket:** `status`, `blocked_by` (ticket numbers that gate it, empty list if
-  none), `spec` (link to the spec, empty for a ticket without a spec), `plan`
+  none), `spec` (link to the spec, empty for a ticket without a spec),
+  `security` (`true` when the plan models threats and review checks security;
+  the human sets it when approving the breakdown), `plan`
   (link to the plan, empty until written), `review` (link to the review file,
   empty until the first round).
 - **Plan:** `ticket` (link back to the ticket).
@@ -37,7 +40,7 @@ A ticket is blocked while any ticket in `blocked_by` is not `status/done`.
 Every spec and ticket has exactly one `status`, set to one of the values below.
 
 New specs start at `status/human-review-spec`. New tickets start at
-`status/agent-implement`: ticket creation is manual, and the human approves the
+`status/agent-plan`: ticket creation is manual, and the human approves the
 breakdown inside `to-tickets` before any file is written.
 
 Spec:
@@ -45,7 +48,8 @@ Spec:
 - `status/approved`: Spec accepted; tickets may be cut from it.
 
 Ticket:
-- `status/agent-implement`: An agent writes the plan, the code and the tests.
+- `status/agent-plan`: An agent writes the plan.
+- `status/agent-implement`: An agent writes the code and the tests from the plan.
 - `status/agent-review`: A separate agent reviews the work and writes a round
   into the review file.
 - `status/human-review-pr`: Review passed; a human reviews the PR.
@@ -53,16 +57,18 @@ Ticket:
 
 Spec or ticket:
 - `status/human-answer`: The factory is stuck and waits for a human decision.
-  For a ticket, either the implementing agent has a question, or review
-  rejected the work in its second round.
+  For a ticket, either the planning or implementing agent has a question, or
+  review rejected the work in its second round.
 - `status/cancelled`: Dropped; no one works on it.
 
 ## Ticket flow
 
 ```mermaid
 flowchart TD
-    AI["agent-implement"] -->|"code done"| AR["agent-review"]
-    AI -->|"question"| HA["human-answer"]
+    AP["agent-plan"] -->|"plan done"| AI["agent-implement"]
+    AP -->|"question"| HA["human-answer"]
+    AI -->|"code done"| AR["agent-review"]
+    AI -->|"question"| HA
     AR -->|"rejected, first round"| AI
     AR -->|"rejected, second round"| HA
     AR -->|"passed"| HR["human-review-pr"]
@@ -176,6 +182,7 @@ human round, it sets `status/human-answer`.
 
 ## Writing files
 
-`to-spec` and `to-tickets` only write files. In the ticket flow, the
-implementing agent commits, pushes and opens the draft PR; review and the
-human-review skill commit to the ticket branch.
+`to-spec` and `to-tickets` only write files. In the ticket flow, the planning
+agent commits and pushes the plan; the implementing agent commits, pushes and
+opens the draft PR; review and the human-review skill commit to the ticket
+branch.
