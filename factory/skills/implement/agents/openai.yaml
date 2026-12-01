@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement"
+  short_description: "Implement one ticket and hand it to review"
+policy:
+  allow_implicit_invocation: false
