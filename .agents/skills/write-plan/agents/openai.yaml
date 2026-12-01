@@ -1,0 +1,5 @@
+interface:
+  display_name: "Write Plan"
+  short_description: "Write the plan for one ticket"
+policy:
+  allow_implicit_invocation: false
