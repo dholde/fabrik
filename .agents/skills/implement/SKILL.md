@@ -44,7 +44,7 @@ Run the checks the repo's `AGENTS.md` names (build, tests, lint, other check scr
 
 If a check fails, fix the cause and run it again. When you run out of attempts as the escalation rules in the conventions define, write a question (step 6).
 
-Before the handoff, confirm with output from this session: every step's check passed, the repo's checks passed, and every change from the plan has a ruling.
+Before the handoff, check that every change from the plan has a ruling under `## Implementation notes`.
 
 ### 5. Hand off to review
 
