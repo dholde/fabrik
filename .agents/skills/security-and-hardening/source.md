@@ -5,4 +5,6 @@
 
 ## Changelog
 
-- None. Unchanged from source.
+- Add "In the ticket flow": the `security` flag on the ticket decides whether the skill applies; the planning agent writes threats and mitigations into the plan, the review agent checks against them, the implementing agent doesn't load the skill.
+- "Ask First" items become a question in the ticket and `status/human-answer` unless the spec or an answered question settles them, because no human is present during an agent run.
+- Remove the references to the `observability-and-instrumentation` and `debugging-and-error-recovery` skills, which Fabrik doesn't have.

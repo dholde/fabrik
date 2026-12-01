@@ -9,6 +9,15 @@ description: Hardens code against vulnerabilities. Use when auditing an input ha
 
 Security-first development practices for web applications. Treat every external input as hostile, every secret as sacred, and every authorization check as mandatory. Security isn't a phase — it's a constraint on every line of code that touches user data, authentication, or external systems.
 
+## In the ticket flow
+
+The ticket's `security` flag (see the specs and tickets conventions, named in the `AGENTS.md` map) decides whether this skill applies. Two agents load it:
+
+- **The planning agent** (`write-plan`) runs Threat Model First, then turns the boundary rules and hardening controls that apply into the plan: threats in `## Threats`, each mitigation as a step, each abuse case as a test.
+- **The review agent** (`review`) checks the diff against the plan's threats, the Review Checklist and the Red Flags below.
+
+The implementing agent follows the plan and does not load this skill.
+
 ## When to Use
 
 - Building anything that accepts user input
@@ -53,6 +62,8 @@ If you can't name the trust boundaries for a feature, you're not ready to secure
 - **Run the detected package manager's native audit** against the committed lockfile before every release
 
 ### Ask First (Requires Human Approval)
+
+No human is present during an agent run. If the spec or an answered question in the ticket already settles an item below, follow it. Otherwise write a question into the ticket and set `status/human-answer`, as the specs and tickets conventions define. Never decide one of these items yourself.
 
 - Adding new authentication flows or changing auth logic
 - Storing new categories of sensitive data (PII, payment info)
@@ -144,12 +155,12 @@ Triage decision tree: [Dependency audit triage](references/hardening-patterns.md
 Hardening asks "can an attacker read it?" Privacy asks "should *we* hold it at all, and for how long?" The cheapest data to protect, breach, and comply over is the data you never collected; treat personal data as a liability to minimize.
 
 - **Classify fields as you add them** (non-personal, PII, sensitive) and handle each class accordingly. You cannot protect, or honor a deletion request for, data you cannot find.
-- **Collect only against a stated purpose.** "Might be useful later" is latent breach scope, not a purpose. Keep PII out of telemetry (the `observability-and-instrumentation` skill makes the same point from the ops side).
+- **Collect only against a stated purpose.** "Might be useful later" is latent breach scope, not a purpose. Keep PII out of telemetry.
 - **Set retention up front, then actually delete.** Every personal-data store needs a TTL and a working deletion path, including backups, caches, search indexes, and analytics copies.
 - **Support the data-subject rights your jurisdiction requires** (GDPR, CCPA, and kin): export, correct, delete. Design the schema so a user's data is findable and erasable, not smeared irreversibly across systems.
 - **Consent gates collection and third-party sharing, and is auditable.** Sending PII to an analytics, ad, or LLM vendor is sharing; the vendor needs a data-processing agreement. Make region a configurable policy, not a hardcoded assumption.
 
-Classification table: [Data classification](references/hardening-patterns.md#data-classification). A privacy incident starts the breach-notification clock; run the postmortem with the `debugging-and-error-recovery` skill.
+Classification table: [Data classification](references/hardening-patterns.md#data-classification). A privacy incident starts the breach-notification clock.
 
 ### AI / LLM features
 
