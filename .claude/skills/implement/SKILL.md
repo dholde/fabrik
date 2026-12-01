@@ -20,7 +20,7 @@ On a later cycle, check the PR for unresolved human comments that are not yet in
 
 ### 2. Build the steps
 
-Call the Skill tool with "tdd". Build the plan's steps in order. For each step, write the tests that prove its behaviour first, as many as it needs, then the code. The plan names the behaviour, the seam and the check; you choose the test names and how to test, following `tdd`: through the public interface at the seam, no tests of private methods, mocks only at system boundaries.
+Call the Skill tool with "tdd". Build the plan's steps in order. Build each step in red → green cycles, one test at a time, as many cycles as its behaviour needs. The plan names the behaviour, the seam and the check; you choose the test names and how to test, following `tdd`: through the public interface at the seam, no tests of private methods, mocks only at system boundaries.
 
 After each step, run its check from the plan and read the output. Then commit the step. If the check fails:
 
