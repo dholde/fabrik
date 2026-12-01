@@ -36,4 +36,6 @@ where a security skill can shape the work before code is written.
 - The plan must be self-contained. A weak plan turns into guesses in the
   implementing session, so the plan's self-review matters.
 - The planning and implementing steps can run in different tools or models.
-- The human-review skill may need an exit back to planning.
+- The human-review skill has no exit back to planning. When a plan is wrong,
+  the human's answer carries the correction, and the implementing agent works
+  from it.

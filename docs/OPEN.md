@@ -5,8 +5,7 @@ into a conversation. Remove an item in the change that resolves it.
 
 **Next:** Write the human-review skill for the ticket flow in
 `docs/conventions/specs-and-tickets.md`. No upstream skill fits, so it is a
-Fabrik original. Decide there whether it needs an exit back to
-`status/agent-plan` when the plan itself is wrong.
+Fabrik original.
 
 Decide with the factory config:
 1. Running ticket creation automatically when a spec reaches `status/approved`,
