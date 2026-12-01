@@ -12,7 +12,7 @@ The specs and tickets conventions (named in the `AGENTS.md` map) define the plan
 
 ### 1. Load the ticket
 
-Work on the current branch. If it is `main`, stop and report it.
+Work on the ticket's branch, which the planning agent created. If the current branch is a different one, stop and report it.
 
 Read the ticket (including answered questions under `## Questions`), the spec its `spec` field links to, the plan its `plan` field links to, and the review file, if any. If the ticket has no plan, stop and report it: the planning agent writes the plan first. On a later cycle, the open findings in the review file are your work list.
 

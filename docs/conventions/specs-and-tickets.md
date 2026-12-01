@@ -87,8 +87,16 @@ The same flow applies to tickets without a spec.
 
 ## Branches and pull requests
 
-- Each ticket has its own branch. Every status change of the ticket is
-  committed on that branch; the squash merge brings the final status to `main`.
+- Each ticket has its own branch, named after the ticket file:
+  `ticket/<feature-slug>/<NN>-<ticket-slug>`. Every status change of the ticket
+  is committed on that branch; the squash merge brings the final status to
+  `main`. A ticket's current status is on its branch if the branch exists, and
+  on `main` otherwise.
+- The planning agent claims a ticket: on an up-to-date `main`, it checks that
+  every ticket in `blocked_by` is `status/done`, creates the branch, commits an
+  empty commit `Claim <NN>: <ticket title>` and pushes it without force. Git
+  accepts only the first push of a new branch, so a second run is rejected and
+  stops.
 - At the first handoff to review, the implementing agent pushes the branch and
   opens a draft PR. Review marks the PR ready when it passes.
 - Agents post findings only to the review file. PR comments only announce a

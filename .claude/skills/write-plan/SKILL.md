@@ -10,9 +10,17 @@ disable-model-invocation: true
 
 Write the implementation plan for one ticket, for an engineer who has not seen this codebase, this ticket or this session. The implementing agent starts with a fresh context: it has the repository and this plan, nothing else. Assume it writes idiomatic code and good tests in the project's language once it knows the behaviour and how to check it, and that it makes a reasonable choice wherever the plan leaves one open. What it cannot know is what you decided: which files, which public interfaces, which seams, which values from the ticket and spec, and which check proves each behaviour. Document those. Stay at the level of behaviour: test names, test code, mocks and private helpers are the implementing agent's choice, made in the `tdd` loop. DRY. YAGNI.
 
-The ticket path comes from the user. If they didn't pass one, ask. Work on the current branch; if it is `main`, stop and report it.
+The ticket path comes from the user. If they didn't pass one, ask.
 
 The specs and tickets conventions (named in the `AGENTS.md` map) define where the plan goes, its frontmatter, statuses, questions and escalation. Follow them exactly. Write no code.
+
+## Claim the Ticket
+
+The specs and tickets conventions define the ticket branch name and how a claim works.
+
+- **On the ticket's branch already** (a later run, for example after a question was answered): continue on it.
+- **On `main`:** pull, then check `blocked_by`. If any blocking ticket is not `status/done` on `main`, stop and report which one. Otherwise create the ticket branch, add the claim commit, and push it without force. If the push is rejected, another run has claimed the ticket: stop and report it. Never force-push.
+- **On any other branch:** stop and report it.
 
 ## Read First
 

@@ -24,3 +24,4 @@ One file per decision: `<NNNN>-<slug>.md`, numbered from `0001`.
 | [0007](0007-review-findings-in-review-file.md) | Keep review findings in a review file | accepted |
 | [0008](0008-plan-as-separate-agent.md) | Write the plan in a separate agent step | accepted |
 | [0009](0009-security-at-plan-and-review.md) | Apply the security skill at plan and review, set per ticket | accepted |
+| [0010](0010-claim-ticket-by-branch-push.md) | Claim a ticket by pushing its branch | accepted |
