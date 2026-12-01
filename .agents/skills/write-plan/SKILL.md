@@ -68,7 +68,7 @@ ticket: <relative link to the ticket>
 
 ## Steps
 
-1. <step> → verify: <command or check, and the output that means it passed>
+1. <behaviour>: test `<test name>` → verify: <command, and the output that means it passed>
 2. ...
 ```
 
@@ -76,26 +76,21 @@ Write for a reader who never saw this session. Name files by repository-relative
 
 ## Step Granularity
 
-**Each step is one action with a checkable result:**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
-- "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
+**Each step is one behaviour with a checkable result.** The implementing agent builds it with the `tdd` loop (failing test, minimal code, passing test), so the plan doesn't list those moves as separate steps. A step that needs no test (configuration, docs) names only its check.
 
 ## What a Step Contains
 
 A step is done when the implementer can write exactly one reasonable thing
-from it. That is the whole requirement: unambiguous, not complete. Each kind
-of step carries what makes it unambiguous and nothing more:
+from it. That is the whole requirement: unambiguous, not complete. A step
+carries what makes it unambiguous and nothing more:
 
-- **A test step:** the test's name and its assertions, as code, with the
-  spec's exact values in them.
-- **A code step:** the exact signature (name, parameters, return type), the
+- **The test:** its name and its assertions, as code, with the spec's exact
+  values in them.
+- **The code:** the exact signature (name, parameters, return type), the
   file it lives in, and the specific values the spec pins. The implementer
   writes the body. A body appears only for an algorithm the signature and
   tests do not determine, or for exact copy the spec fixes.
-- **A verification step:** the command to run and the output that means it
-  passed.
+- **The check:** the command to run and the output that means it passed.
 
 A plan is the set of decisions the implementer cannot make alone. A plan
 longer than the code it describes has written the code instead. Lines that

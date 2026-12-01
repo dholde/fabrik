@@ -14,4 +14,5 @@
 - Self-review checks the ticket's acceptance criteria and threats instead of spec sections and Review Focus; drop the Review Focus section and the Interfaces block, since a ticket fits one session.
 - Replace the execution handoff (subagent-driven or inline) with setting `status/agent-implement`, commit and push.
 - Remove the announce line, the worktree note and the commit steps inside the plan: the implementing agent commits at handoff.
+- One step per behaviour instead of one step per TDD move (write test, run, implement, run, commit): `tdd` runs that loop, and without tasks the flat step list grew too long.
 - Add `agents/openai.yaml` with implicit invocation off, like the other ticket-flow skills.
