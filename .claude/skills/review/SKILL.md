@@ -76,7 +76,7 @@ Issue all sub-agent calls together, in the foreground, and aggregate the reports
 
 - The diff command and commit list.
 - The paths of the ticket, the spec (if any) and the plan (including its `## Threats`, if any).
-- The brief: "Report: (a) acceptance criteria or spec requirements that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) edits the ticket doesn't need: reformatting, renames or refactors of code the ticket doesn't touch, removed code the change didn't make unused. Quote the ticket or spec line for each finding. Under 400 words."
+- The brief: "Report: (a) acceptance criteria or spec requirements that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) edits the ticket doesn't need: reformatting, renames or refactors of code the ticket doesn't touch, removed code the change didn't make unused; (e) changed existing tests not listed under the plan's `## Implementation notes`, or listed without a behaviour the ticket changes, and rulings there the spec doesn't support. Quote the ticket or spec line for each finding. Under 400 words."
 
 **Security sub-agent prompt**, only when the ticket has `security: true`:
 

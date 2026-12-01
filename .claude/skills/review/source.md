@@ -15,3 +15,4 @@
 - Run the axes one after the other when the tool cannot start sub-agents, so the skill works in every tool.
 - Add a third axis, Security, when the ticket has `security: true`: a sub-agent checks the diff against the plan's threats and the `security-and-hardening` Review Checklist and Red Flags. The Spec sub-agent also gets the plan's threats.
 - Review is read-only on the code and never merges.
+- Spec sub-agent also reports changed existing tests and rulings in the plan's `## Implementation notes` that the ticket and spec don't support, so a weakened test or an unjustified plan change becomes a finding.

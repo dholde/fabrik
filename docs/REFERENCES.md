@@ -21,7 +21,7 @@ file links to the skill instead of repeating the version.
 | Source | What we took | Where | Last checked |
 |---|---|---|---|
 | [mattpocock/skills](https://github.com/mattpocock/skills) | The skills `grilling`, `to-spec`, `to-tickets`, `wait-what`, `wizard`, `implement`, `review` (from `code-review`) and `tdd`; test seams agreed before implementation; working the frontier of unblocked tickets (`implement-spec`) | Those skills' `source.md`; ADR 0010 | 2026-12-01 |
-| [obra/superpowers](https://github.com/obra/superpowers) | The skill `write-plan` (from `writing-plans`); rules from `verification-before-completion` and `receiving-code-review` | `write-plan` and `implement` `source.md` | 2026-12-01 |
+| [obra/superpowers](https://github.com/obra/superpowers) | The skill `write-plan` (from `writing-plans`); rules from `verification-before-completion`, `receiving-code-review` and `executing-plans` | `write-plan` and `implement` `source.md` | 2026-12-01 |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | The skill `security-and-hardening` | Its `source.md`; ADR 0009 | 2026-12-01 |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | Rules from `karpathy-guidelines`: assumptions, simplicity, surgical changes, a check per step | `write-plan`, `implement`, `review` and `grilling` `source.md` | 2026-11-30 |
 | [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) | The skill `no-ai-slop` | Its `source.md` | 2026-11-27 |

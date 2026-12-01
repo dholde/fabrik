@@ -12,8 +12,10 @@ how their status moves between agents and humans. The terms are defined in the
 - **Plans:** `docs/specs/<feature-slug>/plans/<NN>-<ticket-slug>.md`, same
   number and slug as the ticket. The planning agent writes the plan
   (assumptions, files, test seams, threats for a security ticket, steps with the
-  check for each) before any code. The implementing agent follows it and
-  answers findings it disputes under `## Review responses`.
+  check for each) before any code. The implementing agent follows it, records
+  rulings, changed existing tests and dead code it left under
+  `## Implementation notes`, and answers findings it disputes under
+  `## Review responses`.
 - **Review files:** `docs/specs/<feature-slug>/reviews/<NN>-<ticket-slug>.md`,
   same number and slug as the ticket. Every review round, agent or human, is
   written here.
@@ -182,7 +184,7 @@ writes the human's answer under the question.
 
 Agents adjust a ticket's plan only within its scope (same acceptance criteria,
 fits one session, no new dependency on an unbuilt ticket) and note the change in
-the plan. Beyond that scope, they write a question into the ticket and set
+the plan (the implementing agent as a ruling under `## Implementation notes`). Beyond that scope, they write a question into the ticket and set
 `status/human-answer`; they never re-plan, split tickets or change the spec on
 their own. An implementing agent whose checks still fail after 3 attempts at a
 fix also writes a question and sets `status/human-answer`. When review rejects the work in its second round since the last
