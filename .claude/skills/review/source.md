@@ -18,3 +18,4 @@
 - Spec sub-agent also reports changed existing tests and rulings in the plan's `## Implementation notes` that the ticket and spec don't support, so a weakened test or an unjustified plan change becomes a finding.
 - Run the repo's checks from `AGENTS.md` and make each failure a must-fix finding, so review doesn't take the implementing agent's word that they pass.
 - Search for the fixed point only in `main..HEAD`, so a round commit from another ticket never counts.
+- The Security sub-agent also runs the secret scan, and the native audit when dependencies changed, from the `security-and-hardening` Verification section.

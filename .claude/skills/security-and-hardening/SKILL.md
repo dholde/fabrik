@@ -13,8 +13,8 @@ Security-first development practices for web applications. Treat every external 
 
 The ticket's `security` flag (see the specs and tickets conventions, named in the `AGENTS.md` map) decides whether this skill applies. Two agents load it:
 
-- **The planning agent** (`write-plan`) runs Threat Model First, then turns the boundary rules and hardening controls that apply into the plan: threats in `## Threats`, each mitigation as a step, each abuse case as a test.
-- **The review agent** (`review`) checks the diff against the plan's threats, the Review Checklist and the Red Flags below.
+- **The planning agent** (`write-plan`) runs Threat Model First, then turns the boundary rules and hardening controls that apply into the plan: threats in `## Threats`, each mitigation as a step, each abuse case as a behaviour with a check.
+- **The review agent** (`review`) checks the diff against the plan's threats, the Review Checklist and the Red Flags below, and runs the commands from Verification that apply to the diff.
 
 The implementing agent follows the plan and does not load this skill.
 

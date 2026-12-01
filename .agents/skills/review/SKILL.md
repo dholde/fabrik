@@ -84,8 +84,8 @@ Issue all sub-agent calls together, in the foreground, and aggregate the reports
 
 - The diff command and commit list.
 - The path of the plan, for its `## Threats`.
-- The paths of the `security-and-hardening` skill's Review Checklist (`references/shared/security-checklist.md`) and its Red Flags section.
-- The brief: "Report: (a) threats in the plan whose mitigation is missing or wrong in the diff; (b) abuse cases in the plan without a test; (c) red flags and checklist items the diff fails that the plan missed. Cite the threat, checklist item or red flag for each finding, and quote the hunk. Under 400 words."
+- The paths of the `security-and-hardening` skill's Review Checklist (`references/shared/security-checklist.md`) and its Red Flags and Verification sections.
+- The brief: "Run the commands from the checklist and Verification that apply to the diff: always the secret scan, and the package manager's native audit when dependencies changed. Read-only commands only. Report: (a) threats in the plan whose mitigation is missing or wrong in the diff; (b) abuse cases in the plan without a test; (c) red flags and checklist items the diff fails that the plan missed; (d) every command that failed or found something, with its output. Cite the threat, checklist item or red flag for each finding, and quote the hunk. Under 400 words."
 
 ### 6. Decide the verdict
 
