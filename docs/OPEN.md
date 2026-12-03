@@ -3,10 +3,6 @@
 Follow-ups that cannot be done yet. Every deferred item goes here, never only
 into a conversation. Remove an item in the change that resolves it.
 
-**Next:** Write the human-review skill for the ticket flow in
-`factory/conventions/specs-and-tickets.md`. No upstream skill fits, so it is a
-Fabrik original.
-
 Decide with the factory config:
 1. Running ticket creation automatically when a spec reaches `status/approved`,
    and how the breakdown gets approved then (e.g. a `status/human-review-tickets`).
@@ -25,7 +21,8 @@ Decide with the factory config:
    an install script, a plugin, or injected at run time. Then decide whether
    Fabrik installs them into itself the same way instead of
    `scripts/sync-skills.sh`, and whether `grilling`, `no-ai-slop`, `wizard`
-   and `wait-what` ship too.
+   and `wait-what` ship too. `human-review` uses `archify` for diagrams when it
+   is installed; decide whether it ships.
 7. Recording which model the factory ran for each ticket, from the run
    configuration, if model data is ever needed. Commits only name the tool:
    self-reported model names are not reliable.

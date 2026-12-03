@@ -1,0 +1,5 @@
+interface:
+  display_name: "Human Review"
+  short_description: "Walk a human through a ticket's work and record the decision"
+policy:
+  allow_implicit_invocation: false
