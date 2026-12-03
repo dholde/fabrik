@@ -1,0 +1,3 @@
+interface:
+  display_name: "Review"
+  short_description: "Review a ticket's work on standards and spec"

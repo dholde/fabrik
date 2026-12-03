@@ -58,7 +58,8 @@ every pull request.
 | Topic | File | Read when |
 |---|---|---|
 | Domain terms | `docs/GLOSSARY.md` | writing specs, tickets or code |
-| Specs, tickets, plans, reviews, statuses | `docs/conventions/specs-and-tickets.md` | creating or working on a spec, ticket, plan or review |
+| Specs, tickets, plans, reviews, statuses | `factory/conventions/specs-and-tickets.md` | creating or working on a spec, ticket, plan or review |
+| Factory skills and conventions (shipped to target repos) | `factory/` | changing a skill or convention the factory uses in target repos |
 | Decisions (ADRs) | `docs/adr/README.md` | writing an ADR or questioning a convention |
 | Open decisions and follow-ups | `docs/OPEN.md` | deferring something, or picking up open work |
 | Sources and inspirations | `docs/REFERENCES.md` | adding or updating a skill from a source, or researching how others solve something |

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Claude copy matches .agents/skills
+      - name: Skill copies match factory/skills and .agents/skills
         if: ${{ !cancelled() }}
         run: bash scripts/check-skills.sh copy
       - name: No ready-for-agent in skills

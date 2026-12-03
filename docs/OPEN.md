@@ -4,7 +4,7 @@ Follow-ups that cannot be done yet. Every deferred item goes here, never only
 into a conversation. Remove an item in the change that resolves it.
 
 **Next:** Write the human-review skill for the ticket flow in
-`docs/conventions/specs-and-tickets.md`. No upstream skill fits, so it is a
+`factory/conventions/specs-and-tickets.md`. No upstream skill fits, so it is a
 Fabrik original.
 
 Decide with the factory config:
@@ -18,16 +18,14 @@ Decide with the factory config:
    waiting tickets across branches gets in the way.
 4. Testing conventions (test levels, what each covers, rough proportions): for
    Fabrik itself, and how a target repo declares its own so the factory follows
-   them. Until then, `implement` builds with the `tdd` skill at seams it picks
-   itself.
+   them. Until then, `implement` builds with the `tdd` skill at the seams
+   the plan names.
 5. Whether the review agent uses a different model than the implementing agent.
-6. Separate Fabrik's own development tooling from what the factory uses in
-   target repos. Decided: the shipped skills and conventions live in a
-   top-level `factory/` folder (`factory/skills/<name>/`,
-   `factory/conventions/`), the only place they are edited. Still open: how
-   they reach a target repo (install script, plugin, or injected at run time),
-   and whether Fabrik installs `factory/` into itself like any target repo.
-   Move the files once both are decided.
+6. How the factory skills and conventions in `factory/` reach a target repo:
+   an install script, a plugin, or injected at run time. Then decide whether
+   Fabrik installs them into itself the same way instead of
+   `scripts/sync-skills.sh`, and whether `grilling`, `no-ai-slop`, `wizard`
+   and `wait-what` ship too.
 7. Recording which model the factory ran for each ticket, from the run
    configuration, if model data is ever needed. Commits only name the tool:
    self-reported model names are not reliable.
