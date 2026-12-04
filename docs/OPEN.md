@@ -16,7 +16,12 @@ Decide with the factory config:
    Fabrik itself, and how a target repo declares its own so the factory follows
    them. Until then, `implement` builds with the `tdd` skill at the seams
    the plan names.
-5. Whether the review agent uses a different model than the implementing agent.
+5. Choosing tool, model and effort per worker, for example through reusable
+   profiles in the factory definition, and whether the reviewer uses a
+   different model than the implementer. Profiles could also hold session
+   permissions, a possible home for the merge guard (item 12). Timeouts stay on
+   the step, and where a session runs (runner, container) is a separate
+   setting. Until then, every session runs with one default tool and model.
 6. How the factory skills and conventions in `factory/` reach a target repo:
    an install script, a plugin, or injected at run time. Then decide whether
    Fabrik installs them into itself the same way instead of
@@ -34,13 +39,18 @@ Decide with the factory config:
     must hold every step and substep as its own item. Whether a step runs as its
     own session or as a subagent of its parent could become a setting of the
     step.
-11. Defining the factory flow as a state machine: each status, the skill that
-    runs in it and its transitions (e.g. `merge: done`). Decide the format, then
-    let `human-review` and `review` read their transitions from it, and whether
-    review's `accepted`/`rejected` become transitions.
-    Also name the unit of work in the flow: "step" (ADRs 0005 and 0008, item
-    10) or "stage" (`AGENTS.md`, `README.md`). "Step" also means a step in a
-    plan, and the glossary defines neither.
+11. Open points of the factory definition (ADRs 0012 and 0013):
+    - Run state: what happens when a session crashes or stalls while a ticket
+      is in a step.
+    - Tickets whose step was renamed or removed while they were in it.
+    - Whether the repo checks become their own script step instead of running
+      inside `implement`.
+    - Guard syntax: small expressions or named built-in guards only.
+    - Events such as a PR comment or a timeout as outcomes (with item 8).
+    - Actions on entering a step, such as the handoff comment or marking the PR
+      ready.
+    - "Step" also names a step in a plan. Rename the plan's steps, for example
+      to "tasks"?
 
 Before the first unattended run:
 12. A merge guard for unattended sessions. Options: per-tool rules (Claude Code
