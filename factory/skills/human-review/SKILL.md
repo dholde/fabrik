@@ -1,12 +1,12 @@
 ---
 name: human-review
-description: "Walk a human through one ticket's work, feature by feature: how it behaved before, how it behaves now, and how the code changed, with diagrams where they help. Records the human's findings and answers as a human round, and ends with merge, review only, implement and review, or drop. Use when a ticket is at status/human-review-pr or status/human-answer."
+description: "Walk a human through one ticket's work, feature by feature: how it behaved before, how it behaves now, and how the code changed, with diagrams where they help. Records the human's findings and answers as a human round, and ends with a transition: merge, to-review, to-implementation or drop. Use when a ticket is at status/human-review-pr or status/human-answer."
 disable-model-invocation: true
 ---
 
 # Human review
 
-Guide a human through one ticket so they can decide what happens to it. The specs and tickets conventions (named in the `AGENTS.md` map) define the human round, the exits, the statuses and the merge rule. Follow them exactly.
+Guide a human through one ticket so they can decide what happens to it. The specs and tickets conventions (named in the `AGENTS.md` map) define the human round, the transitions, the statuses and the merge rule. Follow them exactly.
 
 ## 1. Load the ticket
 
@@ -34,8 +34,8 @@ After each group, ask the human for findings. Write each one into the human roun
 
 ## 4. Close
 
-Show the PR link for a final look, then ask the human for the exit: merge, review only, implement and review, or drop.
+Show the PR link for a final look, then ask the human for the transition: `merge`, `to-review`, `to-implementation` or `drop`.
 
-Set the status for that exit, commit the human round, the ticket and any code changes as `Human round <n>: <exit>`, and push. Post the closing PR comment with a summary and a link to the review file.
+Set the status for that transition, commit the human round, the ticket and any code changes as `Human round <n>: <transition>`, and push. Post the closing PR comment with a summary and a link to the review file.
 
-For merge, merge with `gh pr merge --squash` only when the human says so in this session. Otherwise leave the merge to them on GitHub.
+For `merge`, merge with `gh pr merge --squash` only when the human says so in this session. Otherwise leave the merge to them on GitHub.

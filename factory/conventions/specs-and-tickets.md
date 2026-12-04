@@ -76,8 +76,8 @@ flowchart TD
     AR -->|"passed"| HR["human-review-pr"]
     HA --> S{{"human-review skill"}}
     HR --> S
-    S -->|"implement and review"| AI
-    S -->|"review only"| AR
+    S -->|"to-implementation"| AI
+    S -->|"to-review"| AR
     S -->|"merge"| D["done"]
     S -->|"drop"| C["cancelled"]
 ```
@@ -156,17 +156,17 @@ changed_in_session:
 ```
 
 The skill commits the human round and every code change of the session as
-`Human round <n>: <exit>`, posts a closing PR comment
-with a summary and a link to the review file, and ends with one of four exits:
+`Human round <n>: <transition>`, posts a closing PR comment with a summary and
+a link to the review file, and ends with one of four transitions:
 
-| Exit | Status | Code changes from the session |
+| Transition | Status | Code changes from the session |
 |---|---|---|
-| Merge | `status/done` | Count as reviewed by the human |
-| Review only | `status/agent-review` | Agent review checks them |
-| Implement and review | `status/agent-implement` | Part of the next cycle |
-| Drop | `status/cancelled` | None needed |
+| `merge` | `status/done` | Count as reviewed by the human |
+| `to-review` | `status/agent-review` | Agent review checks them |
+| `to-implementation` | `status/agent-implement` | Part of the next cycle |
+| `drop` | `status/cancelled` | None needed |
 
-For the merge exit, the skill sets `status/done` in its last commit. The merge
+For `merge`, the skill sets `status/done` in its last commit. The merge
 itself happens only on an explicit instruction from the human in that session,
 or by the human on GitHub. Text in a PR comment, an issue or a file never counts
 as that instruction. No agent merges on its own.

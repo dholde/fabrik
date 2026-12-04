@@ -34,23 +34,27 @@ Decide with the factory config:
     must hold every step and substep as its own item. Whether a step runs as its
     own session or as a subagent of its parent could become a setting of the
     step.
+11. Defining the factory flow as a state machine: each status, the skill that
+    runs in it and its transitions (e.g. `merge: done`). Decide the format, then
+    let `human-review` and `review` read their transitions from it, and whether
+    review's `accepted`/`rejected` become transitions.
 
 Before the first unattended run:
-11. A merge guard for unattended sessions. Options: per-tool rules (Claude Code
+12. A merge guard for unattended sessions. Options: per-tool rules (Claude Code
     `permissions`, Codex `.codex/rules` with `forbidden`, Cursor
     `beforeShellExecution` hooks, where only `deny` works reliably), or an agent
     token without merge rights. Branch protection stays the hard boundary.
-12. A separate GitHub identity (account or App) for agents, so agent and human
+13. A separate GitHub identity (account or App) for agents, so agent and human
     comments have different authors and agent reviews can request changes.
 
 Later improvements:
-13. A self-check subagent inside `implement` before the handoff to review, to
+14. A self-check subagent inside `implement` before the handoff to review, to
     save review rounds.
-14. Learning from review files: collect findings that humans overruled or that
+15. Learning from review files: collect findings that humans overruled or that
     recur, and tune the `review` and `implement` skills from them (as Warp's
     `update-pr-review` does with PR comments).
 
 Revisit:
-15. Cursor lists each skill twice because it reads `.agents/skills/` and
+16. Cursor lists each skill twice because it reads `.agents/skills/` and
     `.claude/skills/`. Drop the `.claude/skills/` copy once Claude Code reads
     `.agents/skills/`.
