@@ -15,6 +15,7 @@ see the map in [AGENTS.md](../AGENTS.md).
 - **Review file**: The file that records every review round and human round of one ticket.
 - **Handoff comment**: The PR comment that announces a handoff from agent review to a human and links to the review file.
 - **Status**: The one `status/…` value on a spec or ticket that says who acts next and what they do.
+- **Transition**: A named move from one status to the next, such as `merge` or `to-review`.
 - **Blocked by** (`blocked_by`): The tickets that must be `status/done` before a ticket can start.
 - **Security flag** (`security`): Marks a ticket whose plan models threats and whose review checks security.
 - **Skill**: A reusable instruction set for agents.
