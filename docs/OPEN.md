@@ -38,6 +38,9 @@ Decide with the factory config:
     runs in it and its transitions (e.g. `merge: done`). Decide the format, then
     let `human-review` and `review` read their transitions from it, and whether
     review's `accepted`/`rejected` become transitions.
+    Also name the unit of work in the flow: "step" (ADRs 0005 and 0008, item
+    10) or "stage" (`AGENTS.md`, `README.md`). "Step" also means a step in a
+    plan, and the glossary defines neither.
 
 Before the first unattended run:
 12. A merge guard for unattended sessions. Options: per-tool rules (Claude Code
