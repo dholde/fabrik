@@ -155,7 +155,8 @@ changed_in_session:
 - H1.2 started in `src/session.ts`; callers not updated
 ```
 
-The skill commits every code change of the session, posts a closing PR comment
+The skill commits the human round and every code change of the session as
+`Human round <n>: <exit>`, posts a closing PR comment
 with a summary and a link to the review file, and ends with one of four exits:
 
 | Exit | Status | Code changes from the session |
