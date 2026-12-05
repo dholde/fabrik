@@ -19,7 +19,7 @@ Decide with the factory config:
 5. Choosing tool, model and effort per worker, for example through reusable
    profiles in the factory definition, and whether the reviewer uses a
    different model than the implementer. Profiles could also hold session
-   permissions, a possible home for the merge guard (item 12). Timeouts stay on
+   permissions, a possible home for the merge guard (item 15). Timeouts stay on
    the step, and where a session runs (runner, container) is a separate
    setting. Until then, every session runs with one default tool and model.
 6. How the factory skills and conventions in `factory/` reach a target repo:
@@ -51,23 +51,35 @@ Decide with the factory config:
       ready.
     - "Step" also names a step in a plan. Rename the plan's steps, for example
       to "tasks"?
+12. Tool permissions per worker as categories such as `read-only`, `edit`,
+    `execute` and `web`, as Factory.ai's custom droids declare them. The
+    reviewer would then be read-only on the code by a tool boundary, not only by
+    its skill. Decide with item 5.
+13. Layered factory definitions: a target repo adapts the base definition, for
+    example limits or extra steps, but cannot remove a human gate or the merge
+    guard that the base sets. Factory.ai's org settings "cannot be weakened
+    downstream". Decide with item 6.
+14. A high-level picture for big work such as features and refactorings: group
+    a spec's tickets into milestones, show progress across them, and validate
+    at the end of each milestone, for example by testing the running app, as
+    Factory.ai's Missions do. Decide with item 4.
 
 Before the first unattended run:
-12. A merge guard for unattended sessions. Options: per-tool rules (Claude Code
+15. A merge guard for unattended sessions. Options: per-tool rules (Claude Code
     `permissions`, Codex `.codex/rules` with `forbidden`, Cursor
     `beforeShellExecution` hooks, where only `deny` works reliably), or an agent
     token without merge rights. Branch protection stays the hard boundary.
-13. A separate GitHub identity (account or App) for agents, so agent and human
+16. A separate GitHub identity (account or App) for agents, so agent and human
     comments have different authors and agent reviews can request changes.
 
 Later improvements:
-14. A self-check subagent inside `implement` before the handoff to review, to
+17. A self-check subagent inside `implement` before the handoff to review, to
     save review rounds.
-15. Learning from review files: collect findings that humans overruled or that
+18. Learning from review files: collect findings that humans overruled or that
     recur, and tune the `review` and `implement` skills from them (as Warp's
     `update-pr-review` does with PR comments).
 
 Revisit:
-16. Cursor lists each skill twice because it reads `.agents/skills/` and
+19. Cursor lists each skill twice because it reads `.agents/skills/` and
     `.claude/skills/`. Drop the `.claude/skills/` copy once Claude Code reads
     `.agents/skills/`.
