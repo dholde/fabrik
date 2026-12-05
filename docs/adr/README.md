@@ -26,3 +26,5 @@ One file per decision: `<NNNN>-<slug>.md`, numbered from `0001`.
 | [0009](0009-security-at-plan-and-review.md) | Apply the security skill at plan and review, set per ticket | accepted |
 | [0010](0010-claim-ticket-by-branch-push.md) | Claim a ticket by pushing its branch | accepted |
 | [0011](0011-factory-folder-for-shipped-skills.md) | Keep the factory's skills and conventions in `factory/` | accepted |
+| [0012](0012-factory-definition-as-state-machine.md) | Define the factory as steps with outcomes and deterministic transitions | accepted |
+| [0013](0013-transition-log-in-ticket.md) | Log every transition in the ticket | accepted |

@@ -16,7 +16,12 @@ Decide with the factory config:
    Fabrik itself, and how a target repo declares its own so the factory follows
    them. Until then, `implement` builds with the `tdd` skill at the seams
    the plan names.
-5. Whether the review agent uses a different model than the implementing agent.
+5. Choosing tool, model and effort per worker, for example through reusable
+   profiles in the factory definition, and whether the reviewer uses a
+   different model than the implementer. Profiles could also hold session
+   permissions, a possible home for the merge guard (item 15). Timeouts stay on
+   the step, and where a session runs (runner, container) is a separate
+   setting. Until then, every session runs with one default tool and model.
 6. How the factory skills and conventions in `factory/` reach a target repo:
    an install script, a plugin, or injected at run time. Then decide whether
    Fabrik installs them into itself the same way instead of
@@ -34,30 +39,47 @@ Decide with the factory config:
     must hold every step and substep as its own item. Whether a step runs as its
     own session or as a subagent of its parent could become a setting of the
     step.
-11. Defining the factory flow as a state machine: each status, the skill that
-    runs in it and its transitions (e.g. `merge: done`). Decide the format, then
-    let `human-review` and `review` read their transitions from it, and whether
-    review's `accepted`/`rejected` become transitions.
-    Also name the unit of work in the flow: "step" (ADRs 0005 and 0008, item
-    10) or "stage" (`AGENTS.md`, `README.md`). "Step" also means a step in a
-    plan, and the glossary defines neither.
+11. Open points of the factory definition (ADRs 0012 and 0013):
+    - Run state: what happens when a session crashes or stalls while a ticket
+      is in a step.
+    - Tickets whose step was renamed or removed while they were in it.
+    - Whether the repo checks become their own script step instead of running
+      inside `implement`.
+    - Guard syntax: small expressions or named built-in guards only.
+    - Events such as a PR comment or a timeout as outcomes (with item 8).
+    - Actions on entering a step, such as the handoff comment or marking the PR
+      ready.
+    - "Step" also names a step in a plan. Rename the plan's steps, for example
+      to "tasks"?
+12. Tool permissions per worker as categories such as `read-only`, `edit`,
+    `execute` and `web`, as Factory.ai's custom droids declare them. The
+    reviewer would then be read-only on the code by a tool boundary, not only by
+    its skill. Decide with item 5.
+13. Layered factory definitions: a target repo adapts the base definition, for
+    example limits or extra steps, but cannot remove a human gate or the merge
+    guard that the base sets. Factory.ai's org settings "cannot be weakened
+    downstream". Decide with item 6.
+14. A high-level picture for big work such as features and refactorings: group
+    a spec's tickets into milestones, show progress across them, and validate
+    at the end of each milestone, for example by testing the running app, as
+    Factory.ai's Missions do. Decide with item 4.
 
 Before the first unattended run:
-12. A merge guard for unattended sessions. Options: per-tool rules (Claude Code
+15. A merge guard for unattended sessions. Options: per-tool rules (Claude Code
     `permissions`, Codex `.codex/rules` with `forbidden`, Cursor
     `beforeShellExecution` hooks, where only `deny` works reliably), or an agent
     token without merge rights. Branch protection stays the hard boundary.
-13. A separate GitHub identity (account or App) for agents, so agent and human
+16. A separate GitHub identity (account or App) for agents, so agent and human
     comments have different authors and agent reviews can request changes.
 
 Later improvements:
-14. A self-check subagent inside `implement` before the handoff to review, to
+17. A self-check subagent inside `implement` before the handoff to review, to
     save review rounds.
-15. Learning from review files: collect findings that humans overruled or that
+18. Learning from review files: collect findings that humans overruled or that
     recur, and tune the `review` and `implement` skills from them (as Warp's
     `update-pr-review` does with PR comments).
 
 Revisit:
-16. Cursor lists each skill twice because it reads `.agents/skills/` and
+19. Cursor lists each skill twice because it reads `.agents/skills/` and
     `.claude/skills/`. Drop the `.claude/skills/` copy once Claude Code reads
     `.agents/skills/`.
