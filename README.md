@@ -18,8 +18,11 @@ Early stage: designing the factory's structure and definition format.
 
 ## Layout
 
-- `factory/`: what the factory uses in a target repo, its skills
-  (`factory/skills/`) and conventions (`factory/conventions/`).
+- `factory/`: what the factory uses in a target repo: its definition
+  (`factory/factory.yaml`), skills (`factory/skills/`) and conventions
+  (`factory/conventions/`).
+- `scripts/`, `tests/`: Fabrik's checks and the tests of the factory's
+  scripts.
 - `.agents/skills/`, `.claude/skills/`: the skills Fabrik's own agents read,
   including copies of the factory skills.
 - `docs/`: Fabrik's glossary, decisions (ADRs), open items and references.

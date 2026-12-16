@@ -1,0 +1,130 @@
+# The factory definition: the steps a spec or ticket goes through, the
+# outcomes each step reports, and where each outcome leads (ADRs 0012 to 0015).
+# The factory-flow skill routes with this file. Its format: factory.schema.json.
+
+limits:
+  review-rejections: 2
+
+start:
+  spec: human-review-spec
+  ticket: plan
+
+workers:
+  planner:
+    entry: write-plan
+    skills: [tdd, security-and-hardening]
+  implementer:
+    entry: implement
+    skills: [tdd, security-and-hardening]
+  reviewer:
+    entry: review
+    skills: [security-and-hardening]
+  human-guide:
+    entry: human-review
+    skills: []
+
+steps:
+  human-review-spec:
+    actor: human
+    description: A human reviews the spec.
+    outcomes:
+      approved: The human approves the spec.
+      dropped: The human drops the spec.
+    transitions:
+      approved:
+        - to: spec-approved
+      dropped:
+        - to: cancelled
+
+  plan:
+    actor: agent
+    worker: planner
+    description: An agent writes the plan.
+    outcomes:
+      planned: The plan is written.
+      question-asked: The agent needs a human decision and wrote a question into the ticket.
+    transitions:
+      planned:
+        - to: implement
+      question-asked:
+        - to: human-answer
+
+  implement:
+    actor: agent
+    worker: implementer
+    description: An agent writes the code and the tests from the plan.
+    outcomes:
+      implemented: The code is written and the checks pass.
+      question-asked: The agent needs a human decision and wrote a question into the ticket.
+    transitions:
+      implemented:
+        - to: review
+      question-asked:
+        - to: human-answer
+
+  review:
+    actor: agent
+    worker: reviewer
+    description: A separate agent reviews the work and writes a round into the review file.
+    outcomes:
+      accepted: No finding is open.
+      rejected: At least one finding is open.
+    transitions:
+      accepted:
+        - to: human-review-pr
+      rejected:
+        - to: human-answer
+          if:
+            count: { step: review, outcome: rejected, since: { actor: human } }
+            gte: review-rejections
+        - to: implement
+
+  human-review-pr:
+    actor: human
+    worker: human-guide
+    description: A human reviews the PR.
+    outcomes:
+      approved: The human approves the PR for merging.
+      changes-made: The human changed code in the session, and agent review checks it.
+      changes-requested: The human wants changes, and an agent makes them.
+      dropped: The human drops the ticket.
+    transitions:
+      approved:
+        - to: merged
+      changes-made:
+        - to: review
+      changes-requested:
+        - to: implement
+      dropped:
+        - to: cancelled
+
+  human-answer:
+    actor: human
+    worker: human-guide
+    description: A human answers an open question, or decides after review rejected twice.
+    outcomes:
+      answered: The human answered, and the step that asked continues.
+      changes-requested: The human wants changes, and an agent makes them.
+      dropped: The human drops the spec or ticket.
+    transitions:
+      answered:
+        - { to: plan, if: { previous_step: plan } }
+        - { to: implement, if: { previous_step: implement } }
+        - { to: review, if: { previous_step: review } }
+        - { to: human-review-spec, if: { previous_step: human-review-spec } }
+      changes-requested:
+        - to: implement
+      dropped:
+        - to: cancelled
+
+  spec-approved:
+    end: true
+    description: The spec is approved. Tickets may be cut from it.
+
+  merged:
+    end: true
+    description: The ticket's PR is merged.
+
+  cancelled:
+    end: true
+    description: The spec or ticket was dropped.

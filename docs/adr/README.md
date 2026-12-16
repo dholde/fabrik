@@ -29,3 +29,4 @@ One file per decision: `<NNNN>-<slug>.md`, numbered from `0001`.
 | [0012](0012-factory-definition-as-state-machine.md) | Define the factory as steps with outcomes and deterministic transitions | accepted, field `kind` renamed to `actor` by 0014 |
 | [0013](0013-transition-log-in-ticket.md) | Log every transition in the ticket | accepted |
 | [0014](0014-step-names-as-status.md) | Use the step name as the status | accepted |
+| [0015](0015-factory-definition-file-and-node.md) | Keep the factory definition in `factory/` and run its scripts with Node | accepted |

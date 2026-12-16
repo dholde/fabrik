@@ -1,0 +1,5 @@
+interface:
+  display_name: "Factory Flow"
+  short_description: "Report a step's outcome and move the ticket to its next status"
+policy:
+  allow_implicit_invocation: true

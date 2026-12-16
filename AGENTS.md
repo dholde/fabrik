@@ -24,8 +24,12 @@ agents, and gates), and Fabrik runs it.
 
 ## Project status
 
-No stack, build system or test suite yet. When you introduce one, add the
-commands to build, test and lint here.
+The factory's scripts are TypeScript that Node (22.18 or newer) runs directly,
+without a build step (ADR 0015).
+
+- Install the dependencies: `npm ci`
+- Run the tests: `npm test`
+- Type-check: `npm run typecheck`
 
 Before committing, run `bash scripts/check-all.sh`. CI runs the same checks on
 every pull request.
@@ -62,6 +66,7 @@ every pull request.
 |---|---|---|
 | Domain terms | `docs/GLOSSARY.md` | writing specs, tickets or code |
 | Specs, tickets, plans, reviews, statuses | `factory/conventions/specs-and-tickets.md` | creating or working on a spec, ticket, plan or review |
+| Factory definition: steps, outcomes, transitions | `factory/factory.yaml` (format: `factory/factory.schema.json`) | changing the flow, or routing a spec or ticket |
 | Factory skills and conventions (shipped to target repos) | `factory/` | changing a skill or convention the factory uses in target repos |
 | Decisions (ADRs) | `docs/adr/README.md` | writing an ADR or questioning a convention |
 | Open decisions and follow-ups | `docs/OPEN.md` | deferring something, or picking up open work |

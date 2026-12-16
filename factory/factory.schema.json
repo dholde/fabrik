@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/dholde/fabrik/factory/factory.schema.json",
+  "title": "Fabrik factory definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["start", "workers", "steps"],
+  "properties": {
+    "limits": {
+      "description": "Named numbers that guards compare against.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "start": {
+      "description": "The first step of a new spec and of a new ticket.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec", "ticket"],
+      "properties": {
+        "spec": { "$ref": "#/definitions/name" },
+        "ticket": { "$ref": "#/definitions/name" }
+      }
+    },
+    "workers": {
+      "description": "Configured units that do a step's work: one entry skill and the other skills it may use.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entry"],
+        "properties": {
+          "entry": { "$ref": "#/definitions/name" },
+          "skills": { "type": "array", "items": { "$ref": "#/definitions/name" }, "uniqueItems": true }
+        }
+      }
+    },
+    "steps": {
+      "description": "The steps of the flow. A step's name is the status of a spec or ticket in it.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "oneOf": [{ "$ref": "#/definitions/workStep" }, { "$ref": "#/definitions/endStep" }]
+      }
+    }
+  },
+  "definitions": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "workStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor", "description", "outcomes", "transitions"],
+      "properties": {
+        "actor": { "enum": ["agent", "script", "human"] },
+        "worker": { "$ref": "#/definitions/name" },
+        "description": { "type": "string", "minLength": 1 },
+        "outcomes": {
+          "description": "What the step can report when it stops, each with a one-line description.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/definitions/name" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "transitions": {
+          "description": "For each outcome, the targets in order. The first target whose guard holds wins.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/definitions/name" },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/definitions/target" }
+          }
+        }
+      }
+    },
+    "endStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["end", "description"],
+      "properties": {
+        "end": { "const": true },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["to"],
+      "properties": {
+        "to": { "$ref": "#/definitions/name" },
+        "if": { "$ref": "#/definitions/guard" }
+      }
+    },
+    "guard": {
+      "oneOf": [
+        {
+          "description": "Counts the ticket's history entries with this step and outcome since the last step of the given actor, including the outcome reported now.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["count", "gte"],
+          "properties": {
+            "count": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["step", "outcome"],
+              "properties": {
+                "step": { "$ref": "#/definitions/name" },
+                "outcome": { "$ref": "#/definitions/name" },
+                "since": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["actor"],
+                  "properties": { "actor": { "enum": ["agent", "script", "human"] } }
+                }
+              }
+            },
+            "gte": {
+              "description": "A number, or the name of a limit.",
+              "oneOf": [{ "type": "integer", "minimum": 0 }, { "$ref": "#/definitions/name" }]
+            }
+          }
+        },
+        {
+          "description": "Holds when the spec or ticket came into the current step from the named step.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["previous_step"],
+          "properties": { "previous_step": { "$ref": "#/definitions/name" } }
+        }
+      ]
+    }
+  }
+}
