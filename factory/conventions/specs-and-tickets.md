@@ -157,8 +157,11 @@ unresolved comment into a human round with a link to it.
 ## Questions
 
 An agent that is stuck writes its question into the ticket under
-`## Questions` as `Q<n>` and reports `question-asked`. The human-review skill
-writes the human's answer under the question.
+`## Questions` as `Q<n>` with its step in parentheses, such as
+`Q2 (implement): ...`, and reports `question-asked`. The step name tells the
+human who asked. It does not route the ticket: `factory-flow` reads the step
+that asked from `history`. The human-review skill writes the human's answer
+under the question.
 
 ## Escalation
 
