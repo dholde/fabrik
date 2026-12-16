@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { installFactory } from "../scripts/install-target.ts";
+import { installFactory, targetDir } from "../scripts/install-target.ts";
 
 function fakePackage(): string {
   const root = mkdtempSync(join(tmpdir(), "fabrik-pkg-"));
@@ -38,6 +38,13 @@ test("install does not replace an existing AGENTS.md", () => {
 
   assert.equal(readFileSync(join(target, "AGENTS.md"), "utf8"), "# mine\n");
   assert.ok(notes.some((line) => line.includes("already there")));
+});
+
+test("install is a command, not a directory", () => {
+  assert.equal(targetDir(["install"], "/repo"), "/repo");
+  assert.equal(targetDir(["install", "/repo"], "/elsewhere"), "/repo");
+  assert.equal(targetDir([], "/repo"), "/repo");
+  assert.throws(() => targetDir(["nope"], "/repo"), /Usage/);
 });
 
 test("install refuses the package checkout", () => {

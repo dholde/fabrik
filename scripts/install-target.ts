@@ -58,8 +58,15 @@ export function installFactory(targetDir: string, packageRoot: string): string[]
   return notes;
 }
 
+export function targetDir(argv: string[], cwd: string): string {
+  const [command, dir] = argv;
+  if (command === undefined) return cwd;
+  if (command === "install") return dir ?? cwd;
+  throw new Error("Usage: fabrik install [dir]");
+}
+
 function main(): void {
-  const dir = process.argv[2] ?? process.cwd();
+  const dir = targetDir(process.argv.slice(2), process.cwd());
   const packageRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
   for (const line of installFactory(dir, packageRoot)) console.log(line);
 }
