@@ -25,11 +25,12 @@ Decide with the factory config:
    permissions, a possible home for the merge guard (item 15). Timeouts stay on
    the step, and where a session runs (runner, container) is a separate
    setting. Until then, every session runs with one default tool and model.
-6. How the factory skills and conventions in `factory/` reach a target repo:
-   an install script, a plugin, or injected at run time. Then decide whether
-   Fabrik installs them into itself the same way instead of
-   `scripts/sync-skills.sh`, and whether `grilling`, `no-ai-slop`, `wizard`
-   and `wait-what` ship too. `human-review` uses `archify` for diagrams when it
+6. How the factory skills, conventions and definition in `factory/` reach a
+   target repo, with the Node dependencies of the `factory-flow` script (ADR
+   0015): an npm package, an install script, a plugin, or injected at run
+   time. Then decide whether Fabrik installs them into itself the same way
+   instead of `scripts/sync-skills.sh`, and whether `grilling`, `no-ai-slop`,
+   `wizard` and `wait-what` ship too. `human-review` uses `archify` for diagrams when it
    is installed; decide whether it ships.
 7. Recording which model the factory ran for each ticket, from the run
    configuration, if model data is ever needed. Commits only name the tool:
@@ -48,7 +49,6 @@ Decide with the factory config:
     - Tickets whose step was renamed or removed while they were in it.
     - Whether the repo checks become their own script step instead of running
       inside `implement`.
-    - The first set of guard functions, such as `count` and `previous_step`.
     - Events such as a PR comment or a timeout as outcomes (with item 8).
     - Actions on entering a step, such as the handoff comment or marking the PR
       ready.
@@ -86,3 +86,9 @@ Revisit:
 19. Cursor lists each skill twice because it reads `.agents/skills/` and
     `.claude/skills/`. Drop the `.claude/skills/` copy once Claude Code reads
     `.agents/skills/`.
+
+Next change:
+20. The skills `write-plan`, `implement`, `review` and `human-review` report
+    their outcome through `factory-flow` instead of setting the status
+    themselves. The table of outcomes in the specs and tickets conventions then
+    links to `factory/factory.yaml` instead of repeating it.

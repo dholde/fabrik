@@ -41,3 +41,26 @@ jobs:
       - name: Index matches ADR titles and statuses
         if: ${{ !cancelled() }}
         run: bash scripts/check-adrs.sh index
+
+  factory:
+    name: Factory
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - name: Definition, specs and tickets
+        if: ${{ !cancelled() }}
+        run: bash scripts/check-factory.sh definition
+      - name: Types
+        if: ${{ !cancelled() }}
+        run: bash scripts/check-factory.sh types
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: bash scripts/check-factory.sh tests
