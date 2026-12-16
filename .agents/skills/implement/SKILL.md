@@ -48,10 +48,10 @@ Before the handoff, check that every change from the plan has a ruling under `##
 
 ### 5. Hand off to review
 
-1. Set the ticket's `status` to `review`.
+1. Report the outcome `implemented` with the `factory-flow` skill.
 2. Commit the plan and the ticket, and push the branch.
 3. On the first handoff, open a draft PR (`gh pr create --draft`) whose body links the ticket and the plan.
 
 ### 6. When you are stuck
 
-When the ticket needs a decision you cannot make within its scope (see the escalation rules in the conventions), write the question into the ticket under `## Questions` and name the `implement` step in it, set `human-answer`, commit and push. Don't guess.
+When the ticket needs a decision you cannot make within its scope (see the escalation rules in the conventions), write the question into the ticket under `## Questions`, report the outcome `question-asked` with the `factory-flow` skill, commit and push. Don't guess.

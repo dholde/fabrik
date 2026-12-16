@@ -97,19 +97,17 @@ The verdict is `rejected` if any new finding exists or any previous finding is s
 
 Append the round to the review file in the format the conventions define: the round number, `verdict`, `previous` (from step 3) and `must_fix`. On the first round, create the review file with its frontmatter and set the ticket's `review` field to it.
 
-Set the ticket's `status`:
-
-- `accepted` → `human-review-pr`.
-- `rejected`, and this is the second rejected agent round since the last human round → `human-answer`.
-- `rejected` otherwise → `implement`.
+Report the verdict as the outcome (`accepted` or `rejected`) with the `factory-flow` skill. It prints the next status: a rejection goes back to `implement`, or to `human-answer` once review has rejected often enough since the last human round.
 
 Commit the review file and the ticket together with the message `Review round <n>: <verdict>`, and push.
 
 ### 8. Hand off
 
-- `accepted`: mark the draft PR ready (`gh pr ready`) and post the handoff comment the conventions define.
-- `rejected` into `human-answer`: post the handoff comment.
-- `rejected` into `implement`: no PR comment. The implementing agent reads the review file.
+Act on the next status that `factory-flow` printed:
+
+- `human-review-pr`: mark the draft PR ready (`gh pr ready`) and post the handoff comment the conventions define.
+- `human-answer`: post the handoff comment.
+- `implement`: no PR comment. The implementing agent reads the review file.
 
 End with a one-line summary in chat: the verdict, the number of findings per axis, and the new status.
 
