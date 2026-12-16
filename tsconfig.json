@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["factory/**/*.ts", "tests/**/*.ts"]
+  "include": ["factory/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts"]
 }

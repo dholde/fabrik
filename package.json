@@ -2,6 +2,17 @@
   "name": "fabrik",
   "private": true,
   "type": "module",
+  "description": "Install the factory (definition, skills, conventions) into a target repo.",
+  "bin": {
+    "fabrik": "bin/fabrik.mjs"
+  },
+  "files": [
+    "bin",
+    "factory",
+    "scripts/install-target.ts",
+    "LICENSE",
+    "README.md"
+  ],
   "engines": {
     "node": ">=22.18"
   },
