@@ -39,6 +39,9 @@ every pull request.
 - **Change a decision everywhere.** Before changing a convention, search the
   repo for its key terms and update or remove every statement that depends on
   it, in the same change. What cannot be done now goes into `docs/OPEN.md`.
+- **Decisions live in the repo.** Never keep project decisions or notes in a
+  tool's own memory: other tools cannot read it. Record decisions in an ADR
+  and open points in `docs/OPEN.md`.
 - **Manage skills with `manage-skills`.** When adding or updating skills,
   always use the `manage-skills` skill.
 - **Write without AI slop.** Whenever you write (chat replies, docs, specs,

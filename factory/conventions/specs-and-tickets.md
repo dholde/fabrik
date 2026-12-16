@@ -156,10 +156,10 @@ changed_in_session:
 ```
 
 The skill commits the human round and every code change of the session as
-`Human round <n>: <transition>`, posts a closing PR comment with a summary and
-a link to the review file, and ends with one of four transitions:
+`Human round <n>: <outcome>`, posts a closing PR comment with a summary and
+a link to the review file, and ends with one of four outcomes:
 
-| Transition | Status | Code changes from the session |
+| Outcome | Status | Code changes from the session |
 |---|---|---|
 | `merge` | `status/done` | Count as reviewed by the human |
 | `to-review` | `status/agent-review` | Agent review checks them |
