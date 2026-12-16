@@ -54,8 +54,6 @@ Decide with the factory config:
       ready.
     - "Step" also names a step in a plan. Rename the plan's steps, for example
       to "tasks"?
-    - A flow diagram for people, generated from `factory/factory.yaml` so it
-      cannot drift from it, in the specs and tickets conventions.
 12. Tool permissions per worker as categories such as `read-only`, `edit`,
     `execute` and `web`, as Factory.ai's custom droids declare them. The
     reviewer would then be read-only on the code by a tool boundary, not only by

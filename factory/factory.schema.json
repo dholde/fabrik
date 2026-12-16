@@ -13,13 +13,13 @@
       "additionalProperties": { "type": "integer", "minimum": 0 }
     },
     "start": {
-      "description": "The first step of a new spec and of a new ticket.",
+      "description": "How a new spec and a new ticket enter the factory.",
       "type": "object",
       "additionalProperties": false,
       "required": ["spec", "ticket"],
       "properties": {
-        "spec": { "$ref": "#/definitions/name" },
-        "ticket": { "$ref": "#/definitions/name" }
+        "spec": { "$ref": "#/definitions/start" },
+        "ticket": { "$ref": "#/definitions/start" }
       }
     },
     "workers": {
@@ -47,6 +47,16 @@
     }
   },
   "definitions": {
+    "start": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step", "skill"],
+      "properties": {
+        "step": { "description": "The first status.", "$ref": "#/definitions/name" },
+        "skill": { "description": "The skill a human runs to create the file.", "$ref": "#/definitions/name" },
+        "from": { "description": "The step a spec must be in before the skill cuts tickets from it.", "$ref": "#/definitions/name" }
+      }
+    },
     "name": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
     "workStep": {
       "type": "object",

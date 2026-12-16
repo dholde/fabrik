@@ -1,13 +1,20 @@
 # The factory definition: the steps a spec or ticket goes through, the
 # outcomes each step reports, and where each outcome leads (ADRs 0012 to 0015).
 # The factory-flow skill routes with this file. Its format: factory.schema.json.
+# After changing the steps, run `npm run diagram` to redraw the flow diagram in
+# conventions/specs-and-tickets.md.
 
 limits:
   review-rejections: 2
 
 start:
-  spec: human-review-spec
-  ticket: plan
+  spec:
+    step: human-review-spec
+    skill: to-spec
+  ticket:
+    step: plan
+    skill: to-tickets
+    from: spec-approved
 
 workers:
   planner:
@@ -111,7 +118,6 @@ steps:
         - { to: plan, if: { previous_step: plan } }
         - { to: implement, if: { previous_step: implement } }
         - { to: review, if: { previous_step: review } }
-        - { to: human-review-spec, if: { previous_step: human-review-spec } }
       changes-requested:
         - to: implement
       dropped:
