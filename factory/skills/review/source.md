@@ -19,3 +19,4 @@
 - Run the repo's checks from `AGENTS.md` and make each failure a must-fix finding, so review doesn't take the implementing agent's word that they pass.
 - Search for the fixed point only in `main..HEAD`, so a round commit from another ticket never counts.
 - The Security sub-agent also runs the secret scan, and the native audit when dependencies changed, from the `security-and-hardening` Verification section.
+- Exclude `.visual-review/` from round diffs and optionally publish a visual-review tour (`draft.json` + `vr build` + commit `review.json`) after the Review round commit when handing off to a human step.

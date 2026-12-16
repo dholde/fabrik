@@ -30,8 +30,8 @@ Decide with the factory config:
    0015): an npm package, an install script, a plugin, or injected at run
    time. Then decide whether Fabrik installs them into itself the same way
    instead of `scripts/sync-skills.sh`, and whether `grilling`, `no-ai-slop`,
-   `wizard` and `wait-what` ship too. `human-review` uses `archify` for diagrams when it
-   is installed; decide whether it ships.
+   `wizard` and `wait-what` ship too. `human-review` uses `archify` for diagrams and
+   `visual-review` for the PR tour when they are installed; decide whether they ship.
 7. Recording which model the factory ran for each ticket, from the run
    configuration, if model data is ever needed. Commits only name the tool:
    self-reported model names are not reliable.
@@ -81,8 +81,12 @@ Later improvements:
 18. Learning from review files: collect findings that humans overruled or that
     recur, and tune the `review` and `implement` skills from them (as Warp's
     `update-pr-review` does with PR comments).
+19. Once visual-review has been used on emily-utils, split it into a publish
+    mode (`draft.json` + `vr build`) and an open/wait mode (`vr serve` +
+    `vr wait`), so Fabrik's `review` and `human-review` call those modes
+    instead of `vr.mjs` commands.
 
 Revisit:
-19. Cursor lists each skill twice because it reads `.agents/skills/` and
+20. Cursor lists each skill twice because it reads `.agents/skills/` and
     `.claude/skills/`. Drop the `.claude/skills/` copy once Claude Code reads
     `.agents/skills/`.

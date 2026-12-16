@@ -156,7 +156,10 @@ must_fix:
 Review commits its round with the message `Review round <n>: <verdict>`. The
 next round reviews the diff from the last such commit to the current commit,
 plus the code that diff touches. The first round reviews the whole branch
-against `main`. Review never re-raises a finding that is already resolved.
+against `main`. Both diffs exclude `.visual-review/`. Review never re-raises a
+finding that is already resolved. When the outcome is a human step and
+visual-review is installed, review then commits
+`.visual-review/<branch>/review.json`.
 
 When review's outcome sends the ticket to a human step (`human-review-pr` or
 `human-answer`), it posts a PR comment that starts with
