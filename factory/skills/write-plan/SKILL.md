@@ -67,7 +67,7 @@ ticket: <relative link to the ticket>
 
 ## Seams
 
-<The seams under test, as the `tdd` skill describes them: each with a one-line note on what it catches and what it misses.>
+<The seams under test, as the `tdd` skill describes them: each with its level and a one-line note on what it catches and what it misses.>
 
 ## Threats
 

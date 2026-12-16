@@ -10,3 +10,6 @@
 - Find the glossary through the `AGENTS.md` map instead of `GLOSSARY.md` at the root.
 - Point refactoring to the `review` skill instead of `code-review`, after `code-review` was renamed.
 - Name implementing a ticket in the description, so `implement` and implicit invocation find it.
+- Replace "You can't test everything" with the test pyramid: every behavior and edge case is tested at the lowest level that can show it, and higher levels cover the critical paths and the edge cases that only appear when parts work together. The upstream sentence traded edge cases for critical paths, which unit tests don't have to.
+- Give each seam its level (unit, integration, end-to-end), so the plan shows where each behavior is tested.
+- Add "Prefer no new test over a bad test" and its definition of a bad test, verbatim from pstack's `tdd` skill ([cursor/plugins](https://github.com/cursor/plugins/tree/ddb8f8d2a0ba1b73f23431b5f03c80a3dfc6a108/pstack/skills/tdd), MIT, Lauren Tan). Added rule: a seam left without a test gets a reason in the plan's implementation notes, so review sees it.
