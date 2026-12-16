@@ -24,8 +24,11 @@ The factory is defined in YAML as a state machine:
 
 - A **step** names a **worker**. A worker has one entry skill, which starts
   when the step starts, and any number of other skills it may use.
+- Each step declares its `kind`: `agent`, `script` or `human`. Guards and
+  checks read this field, never the step's name.
 - Each step declares its **outcomes**, each with a one-line description for
-  people.
+  people. An outcome names what happened, such as `rejected` or
+  `question-asked`, never where the ticket goes next.
 - **Transitions** are a map from outcome to an ordered list of targets. A
   target may have a guard; the first target whose guard holds wins.
 - Prose stays in the skills. The definition only references them.
@@ -33,8 +36,18 @@ The factory is defined in YAML as a state machine:
   `factory-flow`, whenever it stops, at the end or early. A script in that
   skill reads the definition, evaluates the guards and writes the next status.
 - Limits, such as the number of rejections before a human decides, are values
-  in the definition. Guards use a small fixed set of facts the script can
-  compute from the files.
+  in the definition.
+- A guard is structured YAML: one function from a small fixed set, such as
+  `count` or `previous_step`, with its arguments, compared to a number or a
+  limit. Every argument comes from the definition, so the script holds no step
+  or outcome names:
+
+  ```yaml
+  rejected:
+    - to: human-answer
+      if: { count: { step: review, outcome: rejected, since: human }, gte: review_rejections }
+    - to: implement
+  ```
 
 Rejected:
 
@@ -42,6 +55,12 @@ Rejected:
   model judgement.
 - A flat list of transitions: it adds an order across outcomes that has no
   meaning.
+- Guards as expression strings: they need a parser, and an editor cannot
+  change them field by field.
+- Outcomes named after their target, such as `to-implement`: a change of
+  target in the definition would make the name wrong.
+- Recognising human steps by the `human-` name prefix: the script would depend
+  on a naming convention.
 - Skills writing the next status themselves, as today: the flow stays spread
   across the skills.
 - An orchestrator that routes: none exists yet, and routing inside the session
@@ -58,3 +77,5 @@ Rejected:
   keys and undeclared outcomes.
 - The script must handle tickets whose step was renamed or removed while they
   were in it.
+- A new kind of guard fact needs a new function in the script. Using the
+  existing functions with other arguments needs only the definition.

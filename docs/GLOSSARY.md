@@ -18,7 +18,7 @@ see the map in [AGENTS.md](../AGENTS.md).
 - **Factory definition**: The YAML files that describe the factory's steps, workers, outcomes and transitions.
 - **Step**: One unit of the factory flow. A spec or ticket is in exactly one step at a time, and a worker, a script or a human does its work.
 - **Worker**: A configured unit that does a step's work in its own session. It has one entry skill and any number of other skills.
-- **Outcome**: What a step reports when it stops: one of the outcomes the step declares, such as `merge` or `rejected`, each with a one-line description.
+- **Outcome**: What a step reports when it stops: one of the outcomes the step declares, such as `accepted` or `rejected`, each with a one-line description.
 - **Transition**: The move to the next step that follows an outcome. Within one outcome, the first target whose guard holds wins.
 - **Guard**: A condition on a transition target, computed from the factory definition and the ticket's files, such as the number of rejections since the last human round.
 - **Blocked by** (`blocked_by`): The tickets that must be `status/done` before a ticket can start.

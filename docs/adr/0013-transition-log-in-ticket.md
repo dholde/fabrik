@@ -19,6 +19,9 @@ script writes it. Guards count entries in this list.
 enforces that `status` matches the target of the last `history` entry and that
 every entry is a transition the factory definition declares.
 
+When tickets move to GitHub Issues (`docs/OPEN.md`), `history` stays in the
+ticket file on the branch. The issue shows only the status as a label.
+
 Rejected:
 
 - Counting rounds in the review file: it covers review only.
@@ -26,6 +29,8 @@ Rejected:
   `main`, and a rebase can change them.
 - Deriving `status` from `history`: it changes ADR 0002 and every skill that
   reads `status`.
+- Keeping `history` in the issue body or in issue comments: humans can edit
+  both, and the guards would depend on the tracker's API.
 
 ## Consequences
 

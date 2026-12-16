@@ -11,7 +11,8 @@ Decide with the factory config:
    `to-spec` and `to-tickets`, map statuses to `status/` labels, and add an
    `issue` frontmatter field (issue URL) to specs, tickets, plans and review
    files. Status on the ticket branch (ADR 0006) counts toward this if finding
-   waiting tickets across branches gets in the way.
+   waiting tickets across branches gets in the way. The transition log stays
+   in the ticket file (ADR 0013).
 4. Testing conventions (test levels, what each covers, rough proportions): for
    Fabrik itself, and how a target repo declares its own so the factory follows
    them. Until then, `implement` builds with the `tdd` skill at the seams
@@ -45,12 +46,24 @@ Decide with the factory config:
     - Tickets whose step was renamed or removed while they were in it.
     - Whether the repo checks become their own script step instead of running
       inside `implement`.
-    - Guard syntax: small expressions or named built-in guards only.
+    - The first set of guard functions, such as `count` and `previous_step`.
     - Events such as a PR comment or a timeout as outcomes (with item 8).
     - Actions on entering a step, such as the handoff comment or marking the PR
       ready.
     - "Step" also names a step in a plan. Rename the plan's steps, for example
       to "tasks"?
+    - Decided on 2026-12-16, to record in a new ADR that replaces ADR 0003,
+      with the renames in the convention and the skills:
+      - The step name is the status. Agent and script steps have plain names
+        (`plan`, `implement`, `review`); only human steps start with `human-`
+        (`human-review-pr`, `human-answer`); plus `done` and `cancelled`.
+      - `plan` and `implement` end with `question-asked` when they need a
+        human decision.
+      - `human-answer` ends with `answered`, which returns the ticket to the
+        step that asked (guard on the previous step), `changes-requested` or
+        `dropped`.
+      - `human-review-pr` ends with `approved`, `changes-made`,
+        `changes-requested` or `dropped`.
 12. Tool permissions per worker as categories such as `read-only`, `edit`,
     `execute` and `web`, as Factory.ai's custom droids declare them. The
     reviewer would then be read-only on the code by a tool boundary, not only by
