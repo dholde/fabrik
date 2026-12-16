@@ -30,6 +30,7 @@ file links to the skill instead of repeating the version.
 | [obra/superpowers](https://github.com/obra/superpowers) | The skill `write-plan` (from `writing-plans`); rules from `verification-before-completion`, `receiving-code-review` and `executing-plans` | `write-plan` and `implement` `source.md` | 2026-12-01 |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | The skill `security-and-hardening` | Its `source.md`; ADR 0009 | 2026-12-01 |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | Rules from `karpathy-guidelines`: assumptions, simplicity, surgical changes, a check per step | `write-plan`, `implement`, `review` and `grilling` `source.md` | 2026-11-30 |
+| [cursor/plugins, pstack](https://github.com/cursor/plugins/tree/main/pstack) | From the `tdd` skill: prefer no new test over a bad test, and what makes a test bad | `tdd` `source.md` | 2026-12-16 |
 | [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) | The skill `no-ai-slop` | Its `source.md` | 2026-11-27 |
 | [openai/openai-cookbook](https://github.com/openai/openai-cookbook), [ExecPlans for Codex](https://github.com/openai/openai-cookbook/blob/main/articles/codex_exec_plans.md) | A plan that a reader without the planning session can follow | `write-plan` `source.md`; ADR 0008 | 2026-12-01 |
 
