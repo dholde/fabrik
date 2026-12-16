@@ -63,7 +63,7 @@ If you can't name the trust boundaries for a feature, you're not ready to secure
 
 ### Ask First (Requires Human Approval)
 
-No human is present during an agent run. If the spec or an answered question in the ticket already settles an item below, follow it. Otherwise write a question into the ticket and set `human-answer`, as the specs and tickets conventions define. Never decide one of these items yourself.
+No human is present during an agent run. If the spec or an answered question in the ticket already settles an item below, follow it. Otherwise write a question into the ticket and report `question-asked` with the `factory-flow` skill, as the specs and tickets conventions define. Never decide one of these items yourself.
 
 - Adding new authentication flows or changing auth logic
 - Storing new categories of sensitive data (PII, payment info)

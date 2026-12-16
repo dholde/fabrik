@@ -12,16 +12,16 @@ start:
 workers:
   planner:
     entry: write-plan
-    skills: [tdd, security-and-hardening]
+    skills: [factory-flow, tdd, security-and-hardening]
   implementer:
     entry: implement
-    skills: [tdd, security-and-hardening]
+    skills: [factory-flow, tdd, security-and-hardening]
   reviewer:
     entry: review
-    skills: [security-and-hardening]
+    skills: [factory-flow, security-and-hardening]
   human-guide:
     entry: human-review
-    skills: []
+    skills: [factory-flow]
 
 steps:
   human-review-spec:

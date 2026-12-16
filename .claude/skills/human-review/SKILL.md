@@ -34,8 +34,8 @@ After each group, ask the human for findings. Write each one into the human roun
 
 ## 4. Close
 
-Show the PR link for a final look, then ask the human for one of the outcomes the conventions define for the ticket's status.
+Show the PR link for a final look, then ask the human for one of the outcomes of the ticket's current step. List them with the `factory-flow` skill.
 
-Set the status for that outcome, commit the human round, the ticket and any code changes as `Human round <n>: <outcome>`, and push. Post the closing PR comment with a summary and a link to the review file.
+Report that outcome with the `factory-flow` skill, commit the human round, the ticket and any code changes as `Human round <n>: <outcome>`, and push. Post the closing PR comment with a summary and a link to the review file.
 
 For `approved`, merge with `gh pr merge --squash` only when the human says so in this session. Otherwise leave the merge to them on GitHub.

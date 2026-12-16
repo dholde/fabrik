@@ -28,7 +28,7 @@ Read the ticket (including answered questions under `## Questions`), the spec it
 
 ## Scope Check
 
-If the ticket does not fit one implementing session, or cannot be built without deciding something the ticket and spec leave open and that changes what gets built, don't plan around it. Write a question into the ticket and set `human-answer` (see When You Are Stuck).
+If the ticket does not fit one implementing session, or cannot be built without deciding something the ticket and spec leave open and that changes what gets built, don't plan around it. Write a question into the ticket and report `question-asked` (see When You Are Stuck).
 
 ## File Structure
 
@@ -124,8 +124,8 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Hand Off
 
-Set the ticket's `status` to `implement`. Commit the plan and the ticket, and push the branch.
+Report the outcome `planned` with the `factory-flow` skill. Commit the plan and the ticket, and push the branch.
 
 ## When You Are Stuck
 
-Write the question into the ticket under `## Questions` and name the `plan` step in it, set `human-answer`, commit and push. Don't guess.
+Write the question into the ticket under `## Questions`, report the outcome `question-asked` with the `factory-flow` skill, commit and push. Don't guess.

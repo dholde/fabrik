@@ -11,8 +11,8 @@
 - Check each review finding against the code before fixing it, and record disputed findings with a reason under `## Review responses` in the plan, adapted from https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/receiving-code-review/SKILL.md.
 - Never claim a check passes without running it in this session and reading its output, adapted from https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md. Failing checks escalate after the attempts the conventions allow.
 - Call `tdd` for each plan step at the seams written in the plan, instead of seams agreed with the user. The plan sets behaviour and check; `implement` chooses the tests. Each step runs in red → green cycles, one test at a time, as `tdd` requires.
-- Replace the call to `code-review` with a handoff to the separate review agent: set `review`, commit, push, and open a draft PR on the first handoff.
-- Write a question and set `human-answer` when stuck, instead of asking in chat. Never merge.
+- Replace the call to `code-review` with a handoff to the separate review agent: report `implemented`, commit, push, and open a draft PR on the first handoff.
+- Write a question and report `question-asked` when stuck, instead of asking in chat. Never merge.
 - Run each step's check from the plan after the step and commit the step, so a new session resumes from `git log`. Run the checks the repo's `AGENTS.md` names at the end instead of naming a script. Tell a wrong plan (ruling) from wrong code (fix the cause), and check that every plan change has a ruling before the handoff, adapted from https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans/SKILL.md.
 - Copy unresolved human PR comments into a human round on a later cycle, as the conventions require.
 - Change an existing test only when the ticket changes the behaviour it tests, and list it in the plan, so review can check that no test was weakened.

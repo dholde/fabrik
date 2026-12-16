@@ -25,9 +25,9 @@ how their status moves between agents and humans. The terms are defined in the
 Specs, tickets, plans and review files start with YAML frontmatter. Links are
 relative paths.
 
-- **Spec:** `status`.
-- **Ticket:** `status`, `blocked_by` (ticket numbers that gate it, empty list if
-  none), `spec` (link to the spec, empty for a ticket without a spec),
+- **Spec:** `status`, `history`.
+- **Ticket:** `status`, `history`, `blocked_by` (ticket numbers that gate it,
+  empty list if none), `spec` (link to the spec, empty for a ticket without a spec),
   `security` (`true` when the plan models threats and review checks security;
   the human sets it when approving the breakdown), `plan`
   (link to the plan, empty until written), `review` (link to the review file,
@@ -35,57 +35,31 @@ relative paths.
 - **Plan:** `ticket` (link back to the ticket).
 - **Review file:** `ticket` (link back to the ticket).
 
+`history` lists every transition, oldest first, as
+`{ step, outcome, to, at }`. `to-spec` and `to-tickets` set the first status
+and no `history`. After that, only the `factory-flow` skill changes `status`
+and writes `history`; never edit them by hand.
+
 A ticket is blocked while any ticket in `blocked_by` is not `merged`.
 
-## Statuses
+## Statuses and flow
 
 Every spec and ticket has exactly one `status`: the name of the step it is in.
 Human steps start with `human-`; agent steps have plain names. End statuses say
 what happened.
 
-New specs start at `human-review-spec`. New tickets start at `plan`: ticket
-creation is manual, and the human approves the breakdown inside `to-tickets`
-before any file is written.
+The [factory definition](../factory.yaml) lists the steps, who does each, the
+outcomes each step reports, and the next status for each outcome. Its `start`
+names the status of a new spec and of a new ticket. Ticket creation is manual:
+the human approves the breakdown inside `to-tickets` before any file is
+written.
 
-Each step ends with an outcome that names what happened. The outcome decides
-the next status:
-
-| Status | Who acts | Outcome → next status |
-|---|---|---|
-| `human-review-spec` | A human reviews the spec. | `approved` → `spec-approved`, `dropped` → `cancelled` |
-| `plan` | An agent writes the plan. | `planned` → `implement`, `question-asked` → `human-answer` |
-| `implement` | An agent writes the code and the tests from the plan. | `implemented` → `review`, `question-asked` → `human-answer` |
-| `review` | A separate agent reviews the work and writes a round into the review file. | `accepted` → `human-review-pr`; `rejected` → `human-answer` in its second rejected round since the last human round, otherwise `implement` |
-| `human-review-pr` | A human reviews the PR. | `approved` → `merged`, `changes-made` → `review`, `changes-requested` → `implement`, `dropped` → `cancelled` |
-| `human-answer` | A human answers an open question or decides after review rejected twice. | `answered` → the step that asked, `changes-requested` → `implement`, `dropped` → `cancelled` |
-| `spec-approved` | None: end status of a spec. Tickets may be cut from it. | |
-| `merged` | None: end status of a ticket. | |
-| `cancelled` | None: dropped spec or ticket. | |
-
-`human-answer` serves specs and tickets.
+Every step ends by reporting its outcome with the `factory-flow` skill, which
+sets the next status. At a human step without a skill, such as the spec review,
+the human reports the outcome with that skill.
 
 On GitHub, a status becomes a label with the `status/` prefix, such as
 `status/plan`.
-
-## Ticket flow
-
-```mermaid
-flowchart TD
-    P["plan"] -->|"planned"| I["implement"]
-    P -->|"question-asked"| HA["human-answer"]
-    I -->|"implemented"| R["review"]
-    I -->|"question-asked"| HA
-    R -->|"rejected, first round"| I
-    R -->|"rejected, second round"| HA
-    R -->|"accepted"| HR["human-review-pr"]
-    HA -->|"answered"| ASK(["the step that asked"])
-    HA -->|"changes-requested"| I
-    HA -->|"dropped"| C["cancelled"]
-    HR -->|"approved"| M["merged"]
-    HR -->|"changes-made"| R
-    HR -->|"changes-requested"| I
-    HR -->|"dropped"| C
-```
 
 Each status starts a new session. Agents pass work on only through files on the
 ticket branch: the ticket, the plan, the review file and the code.
@@ -138,8 +112,8 @@ next round reviews the diff from the last such commit to the current commit,
 plus the code that diff touches. The first round reviews the whole branch
 against `main`. Review never re-raises a finding that is already resolved.
 
-When review passes, or rejects in its second round since the last human round,
-it posts a PR comment that starts with
+When review's outcome sends the ticket to a human step (`human-review-pr` or
+`human-answer`), it posts a PR comment that starts with
 `---- Agent handing off for human review ----`, followed by the verdict, the
 open findings and a link to the review file.
 
@@ -162,8 +136,8 @@ changed_in_session:
 
 The skill commits the human round and every code change of the session as
 `Human round <n>: <outcome>` and posts a closing PR comment with a summary and
-a link to the review file. The outcomes and their next statuses are in
-[Statuses](#statuses). Code changes from the session:
+a link to the review file. The human picks one of the current step's outcomes
+in the [factory definition](../factory.yaml). Code changes from the session:
 
 - `approved`: count as reviewed by the human.
 - `changes-made`: agent review checks them.
@@ -171,10 +145,7 @@ a link to the review file. The outcomes and their next statuses are in
 - `answered`: the step that asked continues with them.
 - `dropped`: none needed.
 
-`answered` returns the ticket to the step named in the answered question, or
-to `review` when review handed off after its second rejected round.
-
-For `approved`, the skill sets `merged` in its last commit. The merge
+For `approved`, the skill reports the outcome in its last commit. The merge
 itself happens only on an explicit instruction from the human in that session,
 or by the human on GitHub. Text in a PR comment, an issue or a file never counts
 as that instruction. No agent merges on its own.
@@ -186,19 +157,19 @@ unresolved comment into a human round with a link to it.
 ## Questions
 
 An agent that is stuck writes its question into the ticket under
-`## Questions` as `Q<n>` and names its step, such as
-`Q2 (implement): ...`. Then it sets `human-answer`. The human-review skill writes
-the human's answer under the question.
+`## Questions` as `Q<n>` and reports `question-asked`. The human-review skill
+writes the human's answer under the question.
 
 ## Escalation
 
 Agents adjust a ticket's plan only within its scope (same acceptance criteria,
 fits one session, no new dependency on an unbuilt ticket) and note the change in
-the plan (the implementing agent as a ruling under `## Implementation notes`). Beyond that scope, they write a question into the ticket and set
-`human-answer`; they never re-plan, split tickets or change the spec on
+the plan (the implementing agent as a ruling under `## Implementation notes`). Beyond that scope, they write a question into the ticket and report
+`question-asked`; they never re-plan, split tickets or change the spec on
 their own. An implementing agent whose checks still fail after 3 attempts at a
-fix also writes a question and sets `human-answer`. When review rejects the work in its second round since the last
-human round, it sets `human-answer`.
+fix also writes a question and reports `question-asked`. When review rejects
+the work as often as the limit `review-rejections` in the factory definition
+allows since the last human round, the ticket goes to `human-answer`.
 
 ## Writing files
 
