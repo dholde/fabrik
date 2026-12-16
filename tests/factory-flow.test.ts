@@ -8,8 +8,10 @@ import {
   applyTransition,
   checkDefinition,
   checkItem,
+  diagram,
   loadDefinition,
   readFrontmatter,
+  replaceDiagram,
   route,
 } from "../factory/skills/factory-flow/scripts/lib.ts";
 import type { Definition, HistoryEntry } from "../factory/skills/factory-flow/scripts/lib.ts";
@@ -176,5 +178,36 @@ describe("checkItem", () => {
 
   test("finds an unknown status", () => {
     assert.match(checkItem(def, "spec", "approved", undefined).join(), /not a step/);
+  });
+});
+
+describe("diagram", () => {
+  const def = shipped();
+
+  test("draws every step with the shape of its actor and the start of specs and tickets", () => {
+    const lines = diagram(def).split("\n");
+    assert.ok(lines.includes('    step_plan["plan"]'));
+    assert.ok(lines.includes('    step_human_answer(["human-answer"])'));
+    assert.ok(lines.includes('    step_merged(("merged"))'));
+    assert.ok(lines.includes("    start_ticket --> step_plan"));
+  });
+
+  test("labels guarded targets with their guard and the last one with otherwise", () => {
+    const lines = diagram(def).split("\n");
+    assert.ok(lines.includes('    step_review -->|"rejected, review-rejections reached since last human step"| step_human_answer'));
+    assert.ok(lines.includes('    step_review -->|"rejected, otherwise"| step_implement'));
+    assert.ok(lines.includes('    step_human_answer -->|"answered, from implement"| step_implement'));
+  });
+
+  test("replaces only the block between the markers", () => {
+    const begin = "<!-- BEGIN flow diagram: generated from the factory definition by factory-flow. Do not edit. -->";
+    const text = `before\n${begin}\nold\n<!-- END flow diagram -->\nafter\n`;
+    const updated = replaceDiagram(text, "flowchart TD");
+    assert.equal(updated, `before\n${begin}\n\n\`\`\`mermaid\nflowchart TD\n\`\`\`\n\n<!-- END flow diagram -->\nafter\n`);
+    assert.equal(replaceDiagram(updated, "flowchart TD"), updated);
+  });
+
+  test("fails on a file without a block", () => {
+    assert.throws(() => replaceDiagram("no block", "flowchart TD"), /no diagram block/);
   });
 });

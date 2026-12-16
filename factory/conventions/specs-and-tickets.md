@@ -54,6 +54,50 @@ names the status of a new spec and of a new ticket. Ticket creation is manual:
 the human approves the breakdown inside `to-tickets` before any file is
 written.
 
+The `factory-flow` skill draws the diagram below from the definition.
+Rectangles are agent steps, rounded boxes human steps and circles end
+statuses.
+
+<!-- BEGIN flow diagram: generated from the factory definition by factory-flow. Do not edit. -->
+
+```mermaid
+flowchart TD
+    start_spec>"new spec"]
+    start_ticket>"new ticket"]
+    step_human_review_spec(["human-review-spec"])
+    step_plan["plan"]
+    step_implement["implement"]
+    step_review["review"]
+    step_human_review_pr(["human-review-pr"])
+    step_human_answer(["human-answer"])
+    step_spec_approved(("spec-approved"))
+    step_merged(("merged"))
+    step_cancelled(("cancelled"))
+    start_spec --> step_human_review_spec
+    start_ticket --> step_plan
+    step_human_review_spec -->|"approved"| step_spec_approved
+    step_human_review_spec -->|"dropped"| step_cancelled
+    step_plan -->|"planned"| step_implement
+    step_plan -->|"question-asked"| step_human_answer
+    step_implement -->|"implemented"| step_review
+    step_implement -->|"question-asked"| step_human_answer
+    step_review -->|"accepted"| step_human_review_pr
+    step_review -->|"rejected, review-rejections reached since last human step"| step_human_answer
+    step_review -->|"rejected, otherwise"| step_implement
+    step_human_review_pr -->|"approved"| step_merged
+    step_human_review_pr -->|"changes-made"| step_review
+    step_human_review_pr -->|"changes-requested"| step_implement
+    step_human_review_pr -->|"dropped"| step_cancelled
+    step_human_answer -->|"answered, from plan"| step_plan
+    step_human_answer -->|"answered, from implement"| step_implement
+    step_human_answer -->|"answered, from review"| step_review
+    step_human_answer -->|"answered, from human-review-spec"| step_human_review_spec
+    step_human_answer -->|"changes-requested"| step_implement
+    step_human_answer -->|"dropped"| step_cancelled
+```
+
+<!-- END flow diagram -->
+
 Every step ends by reporting its outcome with the `factory-flow` skill, which
 sets the next status. At a human step without a skill, such as the spec review,
 the human reports the outcome with that skill.

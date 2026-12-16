@@ -217,3 +217,52 @@ export function applyTransition(text: string, entry: HistoryEntry): string {
   else doc.set("history", doc.createNode([node]));
   return `---\n${doc.toString({ lineWidth: 0 }).trimEnd()}\n---\n${body}`;
 }
+
+function nodeId(step: string): string {
+  return `step_${step.replaceAll("-", "_")}`;
+}
+
+function guardLabel(guard: Guard, from: string, outcome: string): string {
+  if ("previous_step" in guard) return `from ${guard.previous_step}`;
+  const { step, outcome: counted, since } = guard.count;
+  const what = step !== from || counted !== outcome ? `${step} ${counted} ` : "";
+  const amount = typeof guard.gte === "number" ? `${guard.gte} times` : `${guard.gte} reached`;
+  return `${what}${amount}${since ? ` since last ${since.actor} step` : ""}`;
+}
+
+// Draws the definition as a Mermaid flowchart: rectangles are agent and script
+// steps, rounded boxes human steps, circles end steps.
+export function diagram(def: Definition): string {
+  const lines = ["flowchart TD"];
+  for (const kind of Object.keys(def.start)) lines.push(`    start_${kind}>"new ${kind}"]`);
+  for (const [name, step] of Object.entries(def.steps)) {
+    const shape = isEnd(step) ? `(("${name}"))` : step.actor === "human" ? `(["${name}"])` : `["${name}"]`;
+    lines.push(`    ${nodeId(name)}${shape}`);
+  }
+  for (const [kind, step] of Object.entries(def.start)) lines.push(`    start_${kind} --> ${nodeId(step)}`);
+  for (const [name, step] of Object.entries(def.steps)) {
+    if (isEnd(step)) continue;
+    for (const [outcome, targets] of Object.entries(step.transitions)) {
+      const guarded = targets.some((t) => t.if);
+      for (const target of targets) {
+        const condition = target.if ? guardLabel(target.if, name, outcome) : guarded ? "otherwise" : "";
+        const label = condition ? `${outcome}, ${condition}` : outcome;
+        lines.push(`    ${nodeId(name)} -->|"${label}"| ${nodeId(target.to)}`);
+      }
+    }
+  }
+  return lines.join("\n");
+}
+
+const DIAGRAM_BEGIN = "<!-- BEGIN flow diagram: generated from the factory definition by factory-flow. Do not edit. -->";
+const DIAGRAM_END = "<!-- END flow diagram -->";
+
+// Replaces the generated diagram block in a Markdown file. Throws when the
+// file has no block.
+export function replaceDiagram(text: string, mermaid: string): string {
+  const begin = text.indexOf(DIAGRAM_BEGIN);
+  const end = text.indexOf(DIAGRAM_END);
+  if (begin < 0 || end < begin) throw new Error(`no diagram block: add the lines '${DIAGRAM_BEGIN}' and '${DIAGRAM_END}'`);
+  const block = `${DIAGRAM_BEGIN}\n\n\`\`\`mermaid\n${mermaid}\n\`\`\`\n\n`;
+  return text.slice(0, begin) + block + text.slice(end);
+}

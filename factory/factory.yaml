@@ -1,6 +1,8 @@
 # The factory definition: the steps a spec or ticket goes through, the
 # outcomes each step reports, and where each outcome leads (ADRs 0012 to 0015).
 # The factory-flow skill routes with this file. Its format: factory.schema.json.
+# After changing the steps, run `npm run diagram` to redraw the flow diagram in
+# conventions/specs-and-tickets.md.
 
 limits:
   review-rejections: 2

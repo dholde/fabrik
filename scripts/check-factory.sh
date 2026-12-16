@@ -11,6 +11,11 @@ check_definition() {
   node factory/skills/factory-flow/scripts/flow.ts check
 }
 
+# The flow diagram in the specs and tickets conventions matches the definition.
+check_diagram() {
+  node factory/skills/factory-flow/scripts/flow.ts diagram factory/conventions/specs-and-tickets.md --check
+}
+
 # The TypeScript code type-checks.
 check_types() {
   npx --no-install tsc --noEmit
@@ -21,7 +26,7 @@ check_tests() {
   npm test --silent
 }
 
-CHECKS=(definition types tests)
+CHECKS=(definition diagram types tests)
 
 run() {
   local fail=0 c
