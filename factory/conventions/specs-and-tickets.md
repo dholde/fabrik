@@ -91,7 +91,6 @@ flowchart TD
     step_human_answer -->|"answered, from plan"| step_plan
     step_human_answer -->|"answered, from implement"| step_implement
     step_human_answer -->|"answered, from review"| step_review
-    step_human_answer -->|"answered, from human-review-spec"| step_human_review_spec
     step_human_answer -->|"changes-requested"| step_implement
     step_human_answer -->|"dropped"| step_cancelled
 ```

@@ -101,6 +101,31 @@ export function checkDefinition(def: Definition, path: string): string[] {
         if (!def.steps[target.to]) fail(`${t}: unknown step '${target.to}'`);
         if (target.if) errors.push(...checkGuard(def, target.if, `${path}: ${t}.if`, limits));
       });
+      errors.push(...checkPreviousSteps(def, name, targets, `${path}: ${at}.transitions.${outcome}`));
+    }
+  }
+  return errors;
+}
+
+// The steps with a transition to `step`.
+function stepsLeadingTo(def: Definition, step: string): string[] {
+  return Object.entries(def.steps)
+    .filter(([, s]) => !isEnd(s) && Object.values(s.transitions).some((ts) => ts.some((t) => t.to === step)))
+    .map(([name]) => name);
+}
+
+// A `previous_step` guard must name a step that leads here. An outcome whose
+// targets all have a `previous_step` guard needs a target for every such step.
+function checkPreviousSteps(def: Definition, step: string, targets: Target[], at: string): string[] {
+  const errors: string[] = [];
+  const leading = stepsLeadingTo(def, step);
+  const previous = targets.flatMap((t) => (t.if && "previous_step" in t.if ? [t.if.previous_step] : []));
+  for (const p of previous) {
+    if (def.steps[p] && !leading.includes(p)) errors.push(`${at}: no step '${p}' leads to '${step}', so 'previous_step: ${p}' never holds`);
+  }
+  if (targets.every((t) => t.if && "previous_step" in t.if)) {
+    for (const p of leading) {
+      if (!previous.includes(p)) errors.push(`${at}: no target when '${step}' was reached from '${p}'`);
     }
   }
   return errors;

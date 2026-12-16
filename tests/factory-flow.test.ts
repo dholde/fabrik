@@ -114,6 +114,20 @@ describe("checkDefinition", () => {
     assert.match(errors, /unknown limit 'review-rejections'/);
   });
 
+  test("finds a previous_step guard that never holds and a step left without a target", () => {
+    const def = shipped();
+    const human = def.steps["human-answer"];
+    assert.ok(!("end" in human));
+    human.transitions.answered = [
+      { to: "plan", if: { previous_step: "plan" } },
+      { to: "implement", if: { previous_step: "implement" } },
+      { to: "human-review-spec", if: { previous_step: "human-review-spec" } },
+    ];
+    const errors = checkDefinition(def, "f.yaml");
+    assert.ok(errors.some((e) => e.includes("no step 'human-review-spec' leads to 'human-answer'")));
+    assert.ok(errors.some((e) => e.includes("no target when 'human-answer' was reached from 'review'")));
+  });
+
   test("finds a worker skill that does not exist", () => {
     const def = shipped();
     def.workers["planner"].skills = ["no-such-skill"];

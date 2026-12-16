@@ -113,7 +113,6 @@ steps:
         - { to: plan, if: { previous_step: plan } }
         - { to: implement, if: { previous_step: implement } }
         - { to: review, if: { previous_step: review } }
-        - { to: human-review-spec, if: { previous_step: human-review-spec } }
       changes-requested:
         - to: implement
       dropped:
