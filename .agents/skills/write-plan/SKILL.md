@@ -1,6 +1,6 @@
 ---
 name: write-plan
-description: "Write the plan for one ticket before any code: assumptions, files, test seams, threats when the ticket is security-relevant, and steps with checks. Use when a ticket is at status/agent-plan."
+description: "Write the plan for one ticket before any code: assumptions, files, test seams, threats when the ticket is security-relevant, and steps with checks. Use when a ticket is at plan."
 disable-model-invocation: true
 ---
 
@@ -19,7 +19,7 @@ The specs and tickets conventions (named in the `AGENTS.md` map) define where th
 The specs and tickets conventions define the ticket branch name and how a claim works.
 
 - **On the ticket's branch already** (a later run, for example after a question was answered): continue on it.
-- **On `main`:** pull, then check `blocked_by`. If any blocking ticket is not `status/done` on `main`, stop and report which one. Otherwise create the ticket branch, add the claim commit, and push it without force. If the push is rejected, another run has claimed the ticket: stop and report it. Never force-push.
+- **On `main`:** pull, then check `blocked_by`. If any blocking ticket is not `merged` on `main`, stop and report which one. Otherwise create the ticket branch, add the claim commit, and push it without force. If the push is rejected, another run has claimed the ticket: stop and report it. Never force-push.
 - **On any other branch:** stop and report it.
 
 ## Read First
@@ -28,7 +28,7 @@ Read the ticket (including answered questions under `## Questions`), the spec it
 
 ## Scope Check
 
-If the ticket does not fit one implementing session, or cannot be built without deciding something the ticket and spec leave open and that changes what gets built, don't plan around it. Write a question into the ticket and set `status/human-answer` (see When You Are Stuck).
+If the ticket does not fit one implementing session, or cannot be built without deciding something the ticket and spec leave open and that changes what gets built, don't plan around it. Write a question into the ticket and set `human-answer` (see When You Are Stuck).
 
 ## File Structure
 
@@ -124,8 +124,8 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Hand Off
 
-Set the ticket's `status` to `status/agent-implement`. Commit the plan and the ticket, and push the branch.
+Set the ticket's `status` to `implement`. Commit the plan and the ticket, and push the branch.
 
 ## When You Are Stuck
 
-Write the question into the ticket under `## Questions`, set `status/human-answer`, commit and push. Don't guess.
+Write the question into the ticket under `## Questions` and name the `plan` step in it, set `human-answer`, commit and push. Don't guess.

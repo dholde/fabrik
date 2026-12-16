@@ -1,6 +1,6 @@
 # 0012: Define the factory as steps with outcomes and deterministic transitions
 
-- Status: accepted
+- Status: accepted, field `kind` renamed to `actor` by 0014
 - Date: 2026-12-04
 
 ## Context

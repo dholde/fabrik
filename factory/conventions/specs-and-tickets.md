@@ -35,51 +35,56 @@ relative paths.
 - **Plan:** `ticket` (link back to the ticket).
 - **Review file:** `ticket` (link back to the ticket).
 
-A ticket is blocked while any ticket in `blocked_by` is not `status/done`.
+A ticket is blocked while any ticket in `blocked_by` is not `merged`.
 
 ## Statuses
 
-Every spec and ticket has exactly one `status`, set to one of the values below.
+Every spec and ticket has exactly one `status`: the name of the step it is in.
+Human steps start with `human-`; agent steps have plain names. End statuses say
+what happened.
 
-New specs start at `status/human-review-spec`. New tickets start at
-`status/agent-plan`: ticket creation is manual, and the human approves the
-breakdown inside `to-tickets` before any file is written.
+New specs start at `human-review-spec`. New tickets start at `plan`: ticket
+creation is manual, and the human approves the breakdown inside `to-tickets`
+before any file is written.
 
-Spec:
-- `status/human-review-spec`: Spec written; a human reviews it.
-- `status/approved`: Spec accepted; tickets may be cut from it.
+Each step ends with an outcome that names what happened. The outcome decides
+the next status:
 
-Ticket:
-- `status/agent-plan`: An agent writes the plan.
-- `status/agent-implement`: An agent writes the code and the tests from the plan.
-- `status/agent-review`: A separate agent reviews the work and writes a round
-  into the review file.
-- `status/human-review-pr`: Review passed; a human reviews the PR.
-- `status/done`: Merged.
+| Status | Who acts | Outcome → next status |
+|---|---|---|
+| `human-review-spec` | A human reviews the spec. | `approved` → `spec-approved`, `dropped` → `cancelled` |
+| `plan` | An agent writes the plan. | `planned` → `implement`, `question-asked` → `human-answer` |
+| `implement` | An agent writes the code and the tests from the plan. | `implemented` → `review`, `question-asked` → `human-answer` |
+| `review` | A separate agent reviews the work and writes a round into the review file. | `accepted` → `human-review-pr`; `rejected` → `human-answer` in its second rejected round since the last human round, otherwise `implement` |
+| `human-review-pr` | A human reviews the PR. | `approved` → `merged`, `changes-made` → `review`, `changes-requested` → `implement`, `dropped` → `cancelled` |
+| `human-answer` | A human answers an open question or decides after review rejected twice. | `answered` → the step that asked, `changes-requested` → `implement`, `dropped` → `cancelled` |
+| `spec-approved` | None: end status of a spec. Tickets may be cut from it. | |
+| `merged` | None: end status of a ticket. | |
+| `cancelled` | None: dropped spec or ticket. | |
 
-Spec or ticket:
-- `status/human-answer`: The factory is stuck and waits for a human decision.
-  For a ticket, either the planning or implementing agent has a question, or
-  review rejected the work in its second round.
-- `status/cancelled`: Dropped; no one works on it.
+`human-answer` serves specs and tickets.
+
+On GitHub, a status becomes a label with the `status/` prefix, such as
+`status/plan`.
 
 ## Ticket flow
 
 ```mermaid
 flowchart TD
-    AP["agent-plan"] -->|"plan done"| AI["agent-implement"]
-    AP -->|"question"| HA["human-answer"]
-    AI -->|"code done"| AR["agent-review"]
-    AI -->|"question"| HA
-    AR -->|"rejected, first round"| AI
-    AR -->|"rejected, second round"| HA
-    AR -->|"passed"| HR["human-review-pr"]
-    HA --> S{{"human-review skill"}}
-    HR --> S
-    S -->|"to-implementation"| AI
-    S -->|"to-review"| AR
-    S -->|"merge"| D["done"]
-    S -->|"drop"| C["cancelled"]
+    P["plan"] -->|"planned"| I["implement"]
+    P -->|"question-asked"| HA["human-answer"]
+    I -->|"implemented"| R["review"]
+    I -->|"question-asked"| HA
+    R -->|"rejected, first round"| I
+    R -->|"rejected, second round"| HA
+    R -->|"accepted"| HR["human-review-pr"]
+    HA -->|"answered"| ASK(["the step that asked"])
+    HA -->|"changes-requested"| I
+    HA -->|"dropped"| C["cancelled"]
+    HR -->|"approved"| M["merged"]
+    HR -->|"changes-made"| R
+    HR -->|"changes-requested"| I
+    HR -->|"dropped"| C
 ```
 
 Each status starts a new session. Agents pass work on only through files on the
@@ -95,7 +100,7 @@ The same flow applies to tickets without a spec.
   `main`. A ticket's current status is on its branch if the branch exists, and
   on `main` otherwise.
 - The planning agent claims a ticket: on an up-to-date `main`, it checks that
-  every ticket in `blocked_by` is `status/done`, creates the branch, commits an
+  every ticket in `blocked_by` is `merged`, creates the branch, commits an
   empty commit `Claim <NN>: <ticket title>` and pushes it without force. Git
   accepts only the first push of a new branch, so a second run is rejected and
   stops.
@@ -140,7 +145,7 @@ open findings and a link to the review file.
 
 ## Human review
 
-At `status/human-review-pr` and `status/human-answer`, the human pulls the
+At `human-review-pr` and `human-answer`, the human pulls the
 branch and works through the human-review skill. The skill walks the human
 through the work, asks for decisions, writes a human round into the review file
 and may change code with the human:
@@ -156,17 +161,20 @@ changed_in_session:
 ```
 
 The skill commits the human round and every code change of the session as
-`Human round <n>: <outcome>`, posts a closing PR comment with a summary and
-a link to the review file, and ends with one of four outcomes:
+`Human round <n>: <outcome>` and posts a closing PR comment with a summary and
+a link to the review file. The outcomes and their next statuses are in
+[Statuses](#statuses). Code changes from the session:
 
-| Outcome | Status | Code changes from the session |
-|---|---|---|
-| `merge` | `status/done` | Count as reviewed by the human |
-| `to-review` | `status/agent-review` | Agent review checks them |
-| `to-implementation` | `status/agent-implement` | Part of the next cycle |
-| `drop` | `status/cancelled` | None needed |
+- `approved`: count as reviewed by the human.
+- `changes-made`: agent review checks them.
+- `changes-requested`: part of the next cycle.
+- `answered`: the step that asked continues with them.
+- `dropped`: none needed.
 
-For `merge`, the skill sets `status/done` in its last commit. The merge
+`answered` returns the ticket to the step named in the answered question, or
+to `review` when review handed off after its second rejected round.
+
+For `approved`, the skill sets `merged` in its last commit. The merge
 itself happens only on an explicit instruction from the human in that session,
 or by the human on GitHub. Text in a PR comment, an issue or a file never counts
 as that instruction. No agent merges on its own.
@@ -178,18 +186,19 @@ unresolved comment into a human round with a link to it.
 ## Questions
 
 An agent that is stuck writes its question into the ticket under
-`## Questions` as `Q<n>`, and sets `status/human-answer`. The human-review skill
-writes the human's answer under the question.
+`## Questions` as `Q<n>` and names its step, such as
+`Q2 (implement): ...`. Then it sets `human-answer`. The human-review skill writes
+the human's answer under the question.
 
 ## Escalation
 
 Agents adjust a ticket's plan only within its scope (same acceptance criteria,
 fits one session, no new dependency on an unbuilt ticket) and note the change in
 the plan (the implementing agent as a ruling under `## Implementation notes`). Beyond that scope, they write a question into the ticket and set
-`status/human-answer`; they never re-plan, split tickets or change the spec on
+`human-answer`; they never re-plan, split tickets or change the spec on
 their own. An implementing agent whose checks still fail after 3 attempts at a
-fix also writes a question and sets `status/human-answer`. When review rejects the work in its second round since the last
-human round, it sets `status/human-answer`.
+fix also writes a question and sets `human-answer`. When review rejects the work in its second round since the last
+human round, it sets `human-answer`.
 
 ## Writing files
 

@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Review one ticket's work on its ticket branch along two axes, Standards (does the code follow this repo's documented standards?) and Spec (does it do what the ticket and spec asked?), plus Security when the ticket has `security: true`. Runs the axes in parallel sub-agents and writes the result as a review round into the ticket's review file. Use when a ticket is at status/agent-review."
+description: "Review one ticket's work on its ticket branch along two axes, Standards (does the code follow this repo's documented standards?) and Spec (does it do what the ticket and spec asked?), plus Security when the ticket has `security: true`. Runs the axes in parallel sub-agents and writes the result as a review round into the ticket's review file. Use when a ticket is at review."
 ---
 
 Review one ticket's work on its ticket branch along two axes:
@@ -99,17 +99,17 @@ Append the round to the review file in the format the conventions define: the ro
 
 Set the ticket's `status`:
 
-- `accepted` → `status/human-review-pr`.
-- `rejected`, and this is the second rejected agent round since the last human round → `status/human-answer`.
-- `rejected` otherwise → `status/agent-implement`.
+- `accepted` → `human-review-pr`.
+- `rejected`, and this is the second rejected agent round since the last human round → `human-answer`.
+- `rejected` otherwise → `implement`.
 
 Commit the review file and the ticket together with the message `Review round <n>: <verdict>`, and push.
 
 ### 8. Hand off
 
 - `accepted`: mark the draft PR ready (`gh pr ready`) and post the handoff comment the conventions define.
-- `rejected` into `status/human-answer`: post the handoff comment.
-- `rejected` into `status/agent-implement`: no PR comment. The implementing agent reads the review file.
+- `rejected` into `human-answer`: post the handoff comment.
+- `rejected` into `implement`: no PR comment. The implementing agent reads the review file.
 
 End with a one-line summary in chat: the verdict, the number of findings per axis, and the new status.
 
