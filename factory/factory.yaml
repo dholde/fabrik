@@ -8,8 +8,13 @@ limits:
   review-rejections: 2
 
 start:
-  spec: human-review-spec
-  ticket: plan
+  spec:
+    step: human-review-spec
+    skill: to-spec
+  ticket:
+    step: plan
+    skill: to-tickets
+    from: spec-approved
 
 workers:
   planner:

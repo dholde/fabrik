@@ -128,6 +128,14 @@ describe("checkDefinition", () => {
     assert.ok(errors.some((e) => e.includes("no target when 'human-answer' was reached from 'review'")));
   });
 
+  test("finds an unknown start skill and an unknown step tickets are cut from", () => {
+    const def = shipped();
+    def.start.ticket = { step: "plan", skill: "no-such-skill", from: "no-such-step" };
+    const errors = checkDefinition(def, PATH);
+    assert.ok(errors.some((e) => e.includes("start.ticket.skill: skill 'no-such-skill' not found")));
+    assert.ok(errors.some((e) => e.includes("start.ticket.from: unknown step 'no-such-step'")));
+  });
+
   test("finds a worker skill that does not exist", () => {
     const def = shipped();
     def.workers["planner"].skills = ["no-such-skill"];
@@ -198,12 +206,14 @@ describe("checkItem", () => {
 describe("diagram", () => {
   const def = shipped();
 
-  test("draws every step with the shape of its actor and the start of specs and tickets", () => {
+  test("draws every step with the shape of its actor, and tickets cut from an approved spec", () => {
     const lines = diagram(def).split("\n");
     assert.ok(lines.includes('    step_plan["plan"]'));
     assert.ok(lines.includes('    step_human_answer(["human-answer"])'));
     assert.ok(lines.includes('    step_merged(("merged"))'));
-    assert.ok(lines.includes("    start_ticket --> step_plan"));
+    assert.ok(lines.includes('    start_ticket>"to-tickets"]'));
+    assert.ok(lines.includes("    step_spec_approved -.-> start_ticket"));
+    assert.ok(lines.includes('    start_ticket -->|"new ticket"| step_plan'));
   });
 
   test("labels guarded targets with their guard and the last one with otherwise", () => {
