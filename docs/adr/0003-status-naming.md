@@ -1,6 +1,6 @@
 # 0003: Name statuses `status/<actor>-<action>`
 
-- Status: accepted
+- Status: superseded by 0014
 - Date: 2026-11-26
 
 ## Context

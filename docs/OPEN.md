@@ -4,15 +4,17 @@ Follow-ups that cannot be done yet. Every deferred item goes here, never only
 into a conversation. Remove an item in the change that resolves it.
 
 Decide with the factory config:
-1. Running ticket creation automatically when a spec reaches `status/approved`,
-   and how the breakdown gets approved then (e.g. a `status/human-review-tickets`).
+1. Running ticket creation automatically when a spec reaches `spec-approved`,
+   and how the breakdown gets approved then (e.g. a `human-review-tickets`
+   step).
 2. Location and branch name of tickets that have no spec (bugs, small changes).
 3. Moving specs and tickets to GitHub Issues: re-add the tracker path to
-   `to-spec` and `to-tickets`, map statuses to `status/` labels, and add an
+   `to-spec` and `to-tickets`, map statuses to `status/` labels (ADR 0014), and add an
    `issue` frontmatter field (issue URL) to specs, tickets, plans and review
    files. Status on the ticket branch (ADR 0006) counts toward this if finding
    waiting tickets across branches gets in the way. The transition log stays
-   in the ticket file (ADR 0013).
+   in the ticket file (ADR 0013). Decide the other label families, all with a
+   prefix (such as `kind/`), and what happens to GitHub's default labels.
 4. Testing conventions (test levels, what each covers, rough proportions): for
    Fabrik itself, and how a target repo declares its own so the factory follows
    them. Until then, `implement` builds with the `tdd` skill at the seams
@@ -52,18 +54,6 @@ Decide with the factory config:
       ready.
     - "Step" also names a step in a plan. Rename the plan's steps, for example
       to "tasks"?
-    - Decided on 2026-12-16, to record in a new ADR that replaces ADR 0003,
-      with the renames in the convention and the skills:
-      - The step name is the status. Agent and script steps have plain names
-        (`plan`, `implement`, `review`); only human steps start with `human-`
-        (`human-review-pr`, `human-answer`); plus `done` and `cancelled`.
-      - `plan` and `implement` end with `question-asked` when they need a
-        human decision.
-      - `human-answer` ends with `answered`, which returns the ticket to the
-        step that asked (guard on the previous step), `changes-requested` or
-        `dropped`.
-      - `human-review-pr` ends with `approved`, `changes-made`,
-        `changes-requested` or `dropped`.
 12. Tool permissions per worker as categories such as `read-only`, `edit`,
     `execute` and `web`, as Factory.ai's custom droids declare them. The
     reviewer would then be read-only on the code by a tool boundary, not only by
