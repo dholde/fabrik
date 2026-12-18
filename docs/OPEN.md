@@ -27,7 +27,7 @@ Decide with the factory config:
    setting. Until then, every session runs with one default tool and model.
 6. How the factory skills, conventions and definition in `factory/` reach a
    target repo, with the Node dependencies of the `factory-flow` script (ADR
-   0015). A local trial exists: `npm install <fabrik checkout>` then
+   0015). A local trial exists: `npm install --install-links <fabrik checkout>` then
    `npx fabrik install` (see `README.md`). The package stays `private`. Still
    open: publishing it, a plugin or injecting files at run time, whether
    Fabrik installs them into itself this way instead of `scripts/sync-skills.sh`,

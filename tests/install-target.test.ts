@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { installFactory, targetDir } from "../scripts/install-target.ts";
+import { fileURLToPath } from "node:url";
+import { installFactory, targetDir } from "../scripts/install-target.mjs";
 
 function fakePackage(): string {
   const root = mkdtempSync(join(tmpdir(), "fabrik-pkg-"));
@@ -50,4 +52,17 @@ test("install is a command, not a directory", () => {
 test("install refuses the package checkout", () => {
   const pkg = fakePackage();
   assert.throws(() => installFactory(pkg, pkg), /own checkout/);
+});
+
+test("packed install runs factory-flow", { timeout: 120_000 }, () => {
+  const packageRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const target = mkdtempSync(join(tmpdir(), "fabrik-linked-"));
+  execFileSync("git", ["init"], { cwd: target });
+  execFileSync("npm", ["install", "--install-links", packageRoot, "--no-fund", "--no-audit"], { cwd: target });
+  execFileSync("npx", ["fabrik", "install"], { cwd: target });
+  const out = execFileSync("node", ["factory/skills/factory-flow/scripts/flow.ts", "check"], {
+    cwd: target,
+    encoding: "utf8",
+  });
+  assert.match(out, /Definition, specs and tickets passed/);
 });

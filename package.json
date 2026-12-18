@@ -9,7 +9,7 @@
   "files": [
     "bin",
     "factory",
-    "scripts/install-target.ts",
+    "scripts/install-target.mjs",
     "LICENSE",
     "README.md"
   ],

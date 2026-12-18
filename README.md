@@ -21,18 +21,18 @@ Early stage: designing the factory's structure and definition format.
 From the target repo, with Node 22.18 or newer:
 
 ```bash
-npm install /path/to/fabrik
+npm install --install-links /path/to/fabrik
 npx fabrik install
 ```
 
-`npm install` brings `ajv` and `yaml`, which `factory-flow` imports. `npx fabrik install` copies `factory/` into the repo and copies the factory skills into `.agents/skills/` and `.claude/skills/`. It overwrites `factory/` and those skill folders. Other skills stay. The package is `private`, so this is a local install, not a registry publish.
+`--install-links` installs `ajv` and `yaml` into the target, which `factory-flow` imports. A plain `npm install` of this checkout only symlinks it and does not install those libraries. `npx fabrik install` copies `factory/` into the repo and copies the factory skills into `.agents/skills/` and `.claude/skills/`. It overwrites `factory/` and those skill folders. Other skills stay. The package is `private`, so this is a local install, not a registry publish.
 
 ## Layout
 
 - `factory/`: what the factory uses in a target repo: its definition
   (`factory/factory.yaml`), skills (`factory/skills/`) and conventions
   (`factory/conventions/`).
-- `bin/`, `scripts/install-target.ts`: the `fabrik install` command.
+- `bin/`, `scripts/install-target.mjs`: the `fabrik install` command.
 - `scripts/`, `tests/`: Fabrik's checks and the tests of the factory's
   scripts.
 - `.agents/skills/`, `.claude/skills/`: the skills Fabrik's own agents read,
