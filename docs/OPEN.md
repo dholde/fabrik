@@ -92,3 +92,14 @@ Revisit:
 20. Cursor lists each skill twice because it reads `.agents/skills/` and
     `.claude/skills/`. Drop the `.claude/skills/` copy once Claude Code reads
     `.agents/skills/`.
+
+## Try-out
+
+Notes from using Fabrik on emily-utils. These are not part of the numbered
+backlog above. Each item is tagged `[try]`.
+
+- [try] Using Fabrik should be guided. After install, it is not clear how to
+  start. The first session is grilling, then `to-spec` (ADR 0004), then the
+  human approves the spec, then a new session runs `to-tickets`. Grilling does
+  not come with the install (item 6), and nothing tells the person which skill
+  to run next.
