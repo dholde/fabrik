@@ -16,7 +16,7 @@ The axes run as **parallel sub-agents** so they don't pollute each other's conte
 
 The specs and tickets conventions (named in the `AGENTS.md` map) define the review file, the round format, finding IDs, statuses and the handoff comment. Follow them exactly.
 
-Review is read-only on the code. You write only the review file and the ticket's frontmatter. Never merge.
+Review is read-only on the code. You write only the review file, the ticket's frontmatter, and `.visual-review/` when this skill publishes a visual review. Never merge.
 
 ## Process
 
@@ -30,7 +30,7 @@ Read the ticket, the spec its `spec` field links to (none for a ticket without a
 
 The fixed point is the last commit on the ticket branch whose subject starts with `Review round`: `git log main..HEAD --grep='^Review round' -n 1 --format=%H`. Search only `main..HEAD`, so a round commit from another ticket never counts. If there is none, this is the first round, and the fixed point is `main`.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`. Reviewers also read the code that the diff touches, not only the changed lines.
+Capture the diff command once: `git diff <fixed-point>...HEAD -- . ':(exclude).visual-review'` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`. Reviewers also read the code that the diff touches, not only the changed lines.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. If the diff is empty, stop and report it: there is nothing new to review.
 
@@ -99,11 +99,23 @@ Append the round to the review file in the format the conventions define: the ro
 
 Report the verdict as the outcome (`accepted` or `rejected`) with the `factory-flow` skill. It prints the next status: a rejection goes back to `implement`, or to `human-answer` once review has rejected often enough since the last human round.
 
-Commit the review file and the ticket together with the message `Review round <n>: <verdict>`, and push.
+Commit the review file and the ticket together with the message `Review round <n>: <verdict>`.
 
-### 8. Hand off
+### 8. Publish a visual review
 
-Act on the next status that `factory-flow` printed:
+Do this step only when `factory-flow` printed `human-review-pr` or `human-answer` and the visual-review skill is installed. Skip it if visual-review is missing, or if `main...HEAD` has no committed code besides the ticket, the plan, the review file and `.visual-review/`. The review file still stands.
+
+visual-review is an optional installed skill (the folder that holds its `SKILL.md` and `vr.mjs`), not a factory skill. Look in the skill folders your tool loaded. `$skill` is that folder.
+
+Read `$skill/review-format.md` and write `.visual-review/<branch>/draft.json` covering the full branch (`main...HEAD`). Put Fabrik bookkeeping files (the ticket, the plan, the review file) in `notReviewed` with a short reason, so the tour covers the code and `vr build`'s file-coverage check passes. Put open `must_fix` findings (at `human-answer`) and notable judgement calls into `risks`.
+
+Run `node "$skill/vr.mjs" build --base main`. If Node is missing or older than 22, use `bun` or `deno run -A` in place of `node`, as visual-review's skill says. Fix the draft until `vr build` passes. Do not run `vr serve` or `vr wait`.
+
+Commit `.visual-review/<branch>/review.json` and `.visual-review/.gitignore` as `Add visual review for round <n>`. If you cannot run `vr`, skip this step.
+
+### 9. Hand off
+
+Push the branch. Then act on the next status that `factory-flow` printed:
 
 - `human-review-pr`: mark the draft PR ready (`gh pr ready`) and post the handoff comment the conventions define.
 - `human-answer`: post the handoff comment.

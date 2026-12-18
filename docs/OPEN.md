@@ -27,11 +27,13 @@ Decide with the factory config:
    setting. Until then, every session runs with one default tool and model.
 6. How the factory skills, conventions and definition in `factory/` reach a
    target repo, with the Node dependencies of the `factory-flow` script (ADR
-   0015): an npm package, an install script, a plugin, or injected at run
-   time. Then decide whether Fabrik installs them into itself the same way
-   instead of `scripts/sync-skills.sh`, and whether `grilling`, `no-ai-slop`,
-   `wizard` and `wait-what` ship too. `human-review` uses `archify` for diagrams when it
-   is installed; decide whether it ships.
+   0015). A local trial exists: `npm install --install-links <fabrik checkout>` then
+   `npx fabrik install` (see `README.md`). The package stays `private`. Still
+   open: publishing it, a plugin or injecting files at run time, whether
+   Fabrik installs them into itself this way instead of `scripts/sync-skills.sh`,
+   and whether `grilling`, `no-ai-slop`, `wizard` and `wait-what` ship.
+   `human-review` uses `archify` for diagrams and `visual-review` for the PR
+   tour when they are installed; decide whether they ship.
 7. Recording which model the factory ran for each ticket, from the run
    configuration, if model data is ever needed. Commits only name the tool:
    self-reported model names are not reliable.
@@ -81,8 +83,42 @@ Later improvements:
 18. Learning from review files: collect findings that humans overruled or that
     recur, and tune the `review` and `implement` skills from them (as Warp's
     `update-pr-review` does with PR comments).
+19. Once visual-review has been used on emily-utils, split it into a publish
+    mode (`draft.json` + `vr build`) and an open/wait mode (`vr serve` +
+    `vr wait`), so Fabrik's `review` and `human-review` call those modes
+    instead of `vr.mjs` commands.
 
 Revisit:
-19. Cursor lists each skill twice because it reads `.agents/skills/` and
+20. Cursor lists each skill twice because it reads `.agents/skills/` and
     `.claude/skills/`. Drop the `.claude/skills/` copy once Claude Code reads
     `.agents/skills/`.
+
+Visual review, from using it on this branch:
+21. Rebuilding a review keeps approvals on the step id. A part whose text
+    changed, or a step whose code changed, since it was approved should drop
+    its check, or show that it changed. Unchanged steps stay approved. Risks
+    are one box, so solving some of them inside an acknowledged list does not
+    show which ones went away.
+22. The agent chat on the right should collapse, so the page beside it can
+    be seen.
+23. The agent chat lasts for the whole tour. Asking again opens that same
+    chat. Along the side of the chat, mark which step and part each stretch
+    of messages is about.
+24. A box can be enlarged to focus on it. It moves, animated, to the center
+    of the screen, with a margin on every side, not full screen. On the
+    overview, the summary is one such box.
+25. On a later round, the reviewer can send the review to the agent again.
+    After the first send, the overview only shows "Review sent to the agent".
+    A rebuilt review that is still fully approved does not bring the button
+    back. Changing a part does clear that state.
+
+## Try-out
+
+Notes from using Fabrik on emily-utils. These are not part of the numbered
+backlog above. Each item is tagged `[try]`.
+
+- [try] Using Fabrik should be guided. After install, it is not clear how to
+  start. The first session is grilling, then `to-spec` (ADR 0004), then the
+  human approves the spec, then a new session runs `to-tickets`. Grilling does
+  not come with the install (item 6), and nothing tells the person which skill
+  to run next.
